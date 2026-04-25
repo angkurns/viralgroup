@@ -454,9 +454,59 @@
       text-align: center;
       color: var(--text-muted);
       font-size: 0.9rem;
+      margin-bottom: 80px; /* Space for floating banner */
     }
     footer a { color: var(--text-main); font-weight: 600; text-decoration: none; }
     
+    /* --- FLOATING URGENCY BANNER --- */
+    .floating-urgency {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(185, 28, 28, 0.95); /* Deep red */
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 100, 100, 0.3);
+      padding: 12px 24px;
+      border-radius: 100px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 25px rgba(185, 28, 28, 0.4), 0 0 0 4px rgba(185, 28, 28, 0.1);
+      animation: bounce-subtle 2s infinite, slide-up 0.5s ease-out;
+      width: 90%;
+      max-width: 400px;
+      justify-content: space-between;
+    }
+    .floating-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: white;
+      line-height: 1.2;
+    }
+    .floating-btn {
+      background: white;
+      color: #b91c1c;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 8px 16px;
+      border-radius: 100px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.2s ease;
+    }
+    .floating-btn:hover {
+      transform: scale(1.05);
+    }
+    @keyframes bounce-subtle {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -6px); }
+    }
+    @keyframes slide-up {
+      from { opacity: 0; bottom: -50px; }
+      to { opacity: 1; bottom: 24px; }
+    }
   </style>
 </head>
 <body>
@@ -570,7 +620,10 @@
           <div class="price-tag">FAST TRACK</div>
           <h3>Jalur Prioritas ⚡</h3>
           <p>Memiliki anggaran untuk marketing? Pilih jalur Fast Track. Dukungan Anda sangat berarti bagi tim kami untuk biaya operasional dan alat. Dengan Rate Card, jadwal Anda akan <b>diprioritaskan</b> (tanpa antrian panjang) dan Anda juga turut mendukung kami membantu UMKM lainnya!</p>
-          <a href="https://wa.me/6289604171004?text=Halo%20MinPri,%20aku%20mau%20tanya%20Rate%20Card%20PamulangViral%20dong!" class="btn btn-gradient">Tanya Rate Card →</a>
+          <div style="background: rgba(185, 28, 28, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); padding: 12px; border-radius: 12px; margin-bottom: 1.5rem; text-align: center;">
+            <p style="margin: 0; color: #fca5a5; font-size: 0.95rem; font-weight: 700;">🔥 TERBATAS: Sisa <span style="color: white; font-size: 1.1rem; background: #ef4444; padding: 2px 8px; border-radius: 6px; margin: 0 4px;">3 SLOT</span> bulan ini!</p>
+          </div>
+          <a href="https://wa.me/6289604171004?text=Halo%20MinPri,%20aku%20mau%20amankan%20slot%20Fast%20Track%20PamulangViral%20dong!" class="btn btn-gradient">Tanya Rate Card & Amankan Slot →</a>
         </div>
 
         <!-- Barter / Free -->
@@ -627,6 +680,15 @@
     <p>Dikembangin pake hati oleh <a href="https://c8tive.in/">C8tive Studio</a>.</p>
     <p style="margin-top: 8px;">© 2026 Pamulang Viral. Bantu UMKM Lokal Tumbuh.</p>
   </footer>
+
+  <!-- Floating Urgency CTA -->
+  <div class="floating-urgency">
+    <div class="floating-text">
+      🔥 Sisa 3 Slot Fast Track<br/>
+      <span style="font-size: 0.75rem; font-weight: 400; opacity: 0.9;">Amankan jadwal bulan ini!</span>
+    </div>
+    <a href="https://wa.me/6289604171004?text=Halo%20MinPri,%20aku%20mau%20amankan%20slot%20Fast%20Track%20PamulangViral%20dong!" class="floating-btn">Tanya MinPri</a>
+  </div>
 
 </body>
 </html>
