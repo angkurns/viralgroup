@@ -6,7 +6,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        viralgroup: resolve(__dirname, 'viralgroup/index.html')
+        viralgroup: resolve(__dirname, 'viralgroup/index.html'),
+        notfound: resolve(__dirname, '404.html')
       }
     }
   }
