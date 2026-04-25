@@ -316,6 +316,12 @@
       font-size: 0.7rem;
       color: var(--white-dimmer);
       transition: all 0.25s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .product-tag:hover {
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
     }
     .product-tag.active {
       background: rgba(200,150,62,0.12);
@@ -379,10 +385,11 @@
     <div class="products-row">
       <span class="products-label">Produk kami</span>
       <div class="products-tags">
-        <span class="product-tag active">@pamulangviral</span>
-        <span class="product-tag">@tangselviral</span>
-        <span class="product-tag">@sawanganviral</span>
-        <span class="product-tag">@bsdviral</span>
+        <a href="https://instagram.com/pamulangviral" target="_blank" class="product-tag active">@pamulangviral</a>
+        <a href="https://instagram.com/tangselviral" target="_blank" class="product-tag">@tangselviral</a>
+        <a href="https://instagram.com/sawanganviral" target="_blank" class="product-tag">@sawanganviral</a>
+        <a href="https://instagram.com/bsdviral" target="_blank" class="product-tag">@bsdviral</a>
+        <a href="https://instagram.com/sentulbogor.id" target="_blank" class="product-tag">@sentulbogor.id</a>
       </div>
     </div>
   </main>
