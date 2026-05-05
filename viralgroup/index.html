@@ -4,25 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Pamulang Viral | C8tive Studio</title>
-  <meta name="description" content="Bikin Bisnis Anda Viral & Rame bersama @pamulangviral. Kami bantu promosi lewat konten video yang asik dan tepat sasaran." />
-
-  <!-- Favicon -->
+  
   <link rel="icon" type="image/png" href="pamulang-logo.jpg" />
-  
-  <!-- Open Graph / Meta Social -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Pamulang Viral | C8tive Studio" />
-  <meta property="og:description" content="Bikin Bisnis Anda Viral & Rame bersama @pamulangviral." />
-  <meta property="og:image" content="https://ymbfvvbymmfdhmvafgsp.supabase.co/storage/v1/object/public/case-studies/OG%20image/og-pamvil.webp" />
-  <meta property="og:url" content="https://c8tive.in/viralgroup" />
-  
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet" />
   
   <style>
-    /* --- CSS RESET & VARIABLES --- */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     
     :root {
@@ -30,16 +16,11 @@
       --bg-card: #18181b;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      
-      /* Vibrant Urban Colors inspired by the graffiti logo */
       --brand-cyan: #06b6d4;
       --brand-pink: #ec4899;
-      --brand-green: #10b981;
-      --brand-yellow: #eab308;
-      
-      /* Gradients */
-      --grad-primary: linear-gradient(135deg, var(--brand-cyan), var(--brand-pink));
-      --grad-dark: linear-gradient(180deg, rgba(9,9,11,0) 0%, #09090b 100%);
+      --brand-gold: #fbbf24;
+      --grad-cyan-pink: linear-gradient(135deg, #06b6d4, #ec4899);
+      --grad-gold: linear-gradient(135deg, #f59e0b, #fbbf24);
     }
 
     body {
@@ -48,910 +29,280 @@
       font-family: 'Outfit', sans-serif;
       overflow-x: hidden;
       line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
     }
 
-    /* --- BACKGROUND ELEMENTS --- */
-    .ambient-glow {
-      position: fixed;
-      top: -20vh;
-      left: -20vw;
-      width: 70vw;
-      height: 70vw;
+    /* Ambient Backgrounds */
+    .ambient-cyan {
+      position: fixed; top: -10vh; left: -10vw; width: 50vw; height: 50vw;
       background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, rgba(9, 9, 11, 0) 70%);
-      border-radius: 50%;
-      z-index: -1;
-      pointer-events: none;
-      filter: blur(60px);
+      border-radius: 50%; z-index: -1; filter: blur(60px);
     }
-    .ambient-glow-2 {
-      position: fixed;
-      bottom: -20vh;
-      right: -20vw;
-      width: 60vw;
-      height: 60vw;
+    .ambient-pink {
+      position: fixed; bottom: -10vh; right: -10vw; width: 50vw; height: 50vw;
       background: radial-gradient(circle, rgba(236, 72, 153, 0.1) 0%, rgba(9, 9, 11, 0) 70%);
-      border-radius: 50%;
-      z-index: -1;
-      pointer-events: none;
-      filter: blur(60px);
+      border-radius: 50%; z-index: -1; filter: blur(60px);
     }
 
-    /* --- TYPOGRAPHY --- */
-    h1, h2, h3, h4 {
-      font-family: 'Space Grotesk', sans-serif;
-      line-height: 1.1;
-      font-weight: 800;
-    }
-    .text-gradient {
-      background: var(--grad-primary);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      display: inline-block;
-    }
-    .text-green { color: var(--brand-green); }
-    .text-yellow { color: var(--brand-yellow); }
-
-    /* --- NAVBAR --- */
-    .nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      padding: 1rem 1.5rem;
+    /* Split Layout */
+    .split-layout {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(9, 9, 11, 0.7);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      z-index: 100;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-    .nav-brand {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 800;
-      font-size: 1.2rem;
-      color: var(--text-main);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .nav-brand span { font-size: 0.75rem; color: var(--text-muted); font-weight: 400; background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 20px;}
-    .nav-back {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-decoration: none;
-      padding: 8px 16px;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 20px;
-      transition: all 0.3s ease;
-    }
-    .nav-back:hover {
-      background: rgba(255,255,255,0.1);
-      color: var(--text-main);
-    }
-
-    /* --- BUTTONS --- */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 16px 32px;
-      border-radius: 100px;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-      text-decoration: none;
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
-      cursor: pointer;
-      border: none;
-      width: 100%;
-    }
-    @media (min-width: 640px) { .btn { width: auto; } }
-    
-    .btn-primary {
-      background: var(--text-main);
-      color: var(--bg-dark);
-    }
-    .btn-primary:hover {
-      transform: translateY(-4px) scale(1.02);
-      box-shadow: 0 10px 25px rgba(255,255,255,0.2);
-    }
-    
-    .btn-gradient {
-      background: var(--grad-primary);
-      color: white;
-    }
-    .btn-gradient:hover {
-      transform: translateY(-4px) scale(1.02);
-      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text-main);
-      border: 2px solid rgba(255,255,255,0.15);
-    }
-    .btn-outline:hover {
-      border-color: var(--brand-cyan);
-      background: rgba(6, 182, 212, 0.05);
-      transform: translateY(-4px);
-    }
-
-    /* --- HERO SECTION --- */
-    .hero {
-      padding: 8rem 1.5rem 4rem;
+      flex-direction: column;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      position: relative;
     }
     
-    /* Logo Placeholder/Container */
-    .hero-logo-container {
-      width: 180px;
-      height: 180px;
-      margin: 0 auto 2rem;
-      border-radius: 30px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 0 4px rgba(255,255,255,0.1);
-      position: relative;
-      background: var(--bg-card);
-      transform: rotate(-3deg);
-      transition: transform 0.4s ease;
-    }
-    .hero-logo-container:hover {
-      transform: rotate(0deg) scale(1.05);
-    }
-    .hero-logo-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .hero-logo-container::after {
-      content: 'Masukin foto logo square disini';
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      padding: 1rem;
-      z-index: -1;
+    @media (min-width: 992px) {
+      .split-layout {
+        flex-direction: row;
+        height: 100vh;
+        overflow: hidden;
+      }
     }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.2);
-      color: var(--brand-green);
-      padding: 6px 16px;
-      border-radius: 100px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 1.5rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-    .hero-badge .dot {
-      width: 8px; height: 8px;
-      background: var(--brand-green);
-      border-radius: 50%;
-      animation: blink 2s infinite;
-    }
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-
-    .hero h1 {
-      font-size: clamp(2.5rem, 8vw, 5rem);
-      letter-spacing: -0.04em;
-      margin-bottom: 1.5rem;
-      max-width: 900px;
-    }
-    .hero p {
-      font-size: clamp(1.1rem, 4vw, 1.3rem);
-      color: var(--text-muted);
-      max-width: 600px;
-      margin-bottom: 2.5rem;
-    }
-    .hero-actions {
+    /* Left Side: Hero */
+    .hero-side {
+      flex: 1;
+      padding: 4rem 2rem;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      width: 100%;
-      max-width: 400px;
+      justify-content: center;
+      border-right: 1px solid rgba(255,255,255,0.05);
+      position: relative;
     }
-    @media (min-width: 640px) {
-      .hero-actions { flex-direction: row; max-width: none; justify-content: center; }
-    }
-
-    /* --- MAIN LAYOUT --- */
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-    .section {
-      padding: 5rem 0;
-    }
-    .section-header {
-      text-align: center;
-      margin-bottom: 3rem;
-    }
-    .section-title {
-      font-size: clamp(2rem, 6vw, 3rem);
-      margin-bottom: 1rem;
-    }
-    .section-desc {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* --- BENTO GRID (SERVICES) --- */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-    @media (min-width: 768px) {
-      .bento-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(250px, auto); }
-      .bento-large { grid-column: span 2; }
+    @media (min-width: 992px) {
+      .hero-side { padding: 4rem 6rem; }
     }
     
-    .bento-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 24px;
-      padding: 2.5rem;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.3s ease, border-color 0.3s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .bento-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(255,255,255,0.15);
-    }
-    .bento-icon {
-      font-size: 3rem;
-      margin-bottom: 1.5rem;
-      display: inline-block;
-    }
-    .bento-card h3 {
-      font-size: 1.5rem;
-      margin-bottom: 0.75rem;
-    }
-    .bento-card p {
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
-    .bento-bg-icon {
-      position: absolute;
-      right: -20px;
-      bottom: -40px;
-      font-size: 12rem;
-      opacity: 0.03;
-      pointer-events: none;
-    }
-
-    /* --- STATS --- */
-    .stats-wrapper {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(236, 72, 153, 0.1));
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 30px;
-      padding: 3rem 2rem;
-      margin: 4rem 0;
-      text-align: center;
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-    }
-    @media (min-width: 640px) {
-      .stats-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    .stat-item h4 {
-      font-size: 3.5rem;
-      font-weight: 900;
-      margin-bottom: 0.5rem;
-      line-height: 1;
-    }
-    .stat-item p {
-      color: var(--text-muted);
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      font-size: 0.85rem;
-    }
-
-    /* --- PRICING / RATE CARD --- */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-    @media (min-width: 768px) {
-      .pricing-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .price-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 24px;
-      padding: 3rem 2rem;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .price-card.premium {
-      background: linear-gradient(180deg, rgba(236, 72, 153, 0.05) 0%, var(--bg-card) 100%);
-      border-color: rgba(236, 72, 153, 0.3);
-    }
-    .price-tag {
-      position: absolute;
-      top: 1.5rem; right: 1.5rem;
-      background: rgba(255,255,255,0.1);
-      padding: 4px 12px;
-      border-radius: 100px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-    .price-card.premium .price-tag {
-      background: var(--brand-pink);
-      color: white;
-    }
-    .price-card h3 {
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
-    }
-    .price-card p {
+    .hero-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      letter-spacing: 2px;
       color: var(--text-muted);
       margin-bottom: 2rem;
-      flex-grow: 1;
+      text-transform: uppercase;
+      font-size: 0.95rem;
     }
-    .price-card .btn {
-      width: 100%;
+    
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      color: var(--text-main);
+    }
+    
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+      line-height: 1.6;
+      max-width: 550px;
     }
 
-    /* --- CTA BOTTOM --- */
-    .cta-bottom {
-      text-align: center;
-      padding: 6rem 1.5rem;
+    /* Right Side: Cards */
+    .cards-side {
+      flex: 1;
+      padding: 4rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2rem;
+      background: rgba(255,255,255,0.02);
+      overflow-y: auto;
+    }
+    @media (min-width: 992px) {
+      .cards-side { padding: 4rem 6rem; }
+    }
+
+    .gateway-card {
       background: var(--bg-card);
-      margin-top: 4rem;
-      border-top: 1px solid rgba(255,255,255,0.05);
-    }
-    .cta-bottom h2 {
-      font-size: clamp(2rem, 6vw, 4rem);
-      margin-bottom: 1rem;
-    }
-    .cta-bottom p {
-      color: var(--text-muted);
-      font-size: 1.2rem;
-      margin-bottom: 3rem;
-    }
-    /* --- SENTUL/BOGOR SECTION --- */
-    .sentul-card {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(6, 182, 212, 0.03));
-      border: 1px solid rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(255,255,255,0.08);
       border-radius: 24px;
-      padding: 2.5rem 2rem;
-      text-align: center;
+      padding: 3rem 2.5rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
       position: relative;
       overflow: hidden;
-      max-width: 900px;
-      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
-    .sentul-glow {
-      position: absolute;
-      top: -50px;
-      right: -50px;
-      width: 150px;
-      height: 150px;
-      background: rgba(16, 185, 129, 0.2);
-      filter: blur(60px);
-      border-radius: 50%;
-      pointer-events: none;
+    
+    .card-umkm:hover {
+      border-color: rgba(6, 182, 212, 0.4);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(6, 182, 212, 0.1);
     }
-    .sentul-title {
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
-      color: var(--text-main);
+    
+    .card-corp:hover {
+      border-color: rgba(251, 191, 36, 0.4);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(251, 191, 36, 0.1);
     }
-    .sentul-desc {
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .card-umkm .card-title {
+      background: var(--grad-cyan-pink);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card-corp .card-title {
+      background: var(--grad-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .card-desc {
       color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto 1.5rem;
-      font-size: 0.95rem;
+      font-size: 1.15rem;
+      margin-bottom: 2.5rem;
       line-height: 1.6;
     }
-    .sentul-links {
-      display: flex;
-      flex-wrap: wrap;
+
+    .btn {
+      display: inline-flex;
       justify-content: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    .sentul-link {
-      display: flex;
       align-items: center;
-      gap: 0.75rem;
-      background: rgba(255,255,255,0.03);
-      padding: 10px 22px;
+      padding: 16px 32px;
       border-radius: 100px;
-      border: 1px solid rgba(255,255,255,0.08);
-      color: var(--text-main);
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: all 0.3s ease;
+      font-weight: 800;
       text-decoration: none;
+      font-size: 1.1rem;
+      transition: all 0.3s;
     }
-    .sentul-link:hover {
-      background: rgba(16, 185, 129, 0.1);
-      border-color: rgba(16, 185, 129, 0.3);
-      transform: translateY(-2px);
-      color: #10b981;
+    .btn-umkm {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-main);
     }
-    .sentul-link svg {
-      width: 18px;
-      height: 18px;
+    .btn-umkm:hover {
+      background: var(--grad-cyan-pink);
+      border-color: transparent;
+      color: white;
     }
-    .sentul-wa {
+    .btn-corp {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: var(--brand-gold);
+    }
+    .btn-corp:hover {
+      background: var(--grad-gold);
+      color: #000;
+    }
+
+    /* Network Directory Chips */
+    .network-section {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .network-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .network-chips {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      color: #10b981;
-      font-weight: 600;
-      font-size: 0.95rem;
       text-decoration: none;
-      border-bottom: 1px dashed #10b981;
-      padding-bottom: 2px;
-      transition: all 0.3s ease;
-    }
-    .sentul-wa:hover {
-      color: #34d399;
-      border-bottom-color: #34d399;
-    }
-
-    .social-pill-container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1rem;
-    }
-    
-    /* --- NETWORK ITEMS --- */
-    .network-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.8rem;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .network-item {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-      padding: 6px 16px;
-      border-radius: 100px;
-      transition: all 0.3s ease;
-    }
-    .network-item:hover {
-      background: rgba(255,255,255,0.08);
-      border-color: rgba(255,255,255,0.2);
-      transform: translateY(-2px);
-    }
-    .network-item.highlight {
-      background: rgba(6, 182, 212, 0.1);
-      border-color: rgba(6, 182, 212, 0.3);
-    }
-    .network-name {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-    .network-item.highlight .network-name {
-      color: var(--brand-cyan);
-    }
-    .network-links {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      margin-left: 0.25rem;
-      padding-left: 0.75rem;
-      border-left: 1px solid rgba(255,255,255,0.1);
-    }
-    .network-item.highlight .network-links {
-      border-left-color: rgba(6, 182, 212, 0.3);
-    }
-    .network-links a {
       color: var(--text-muted);
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-    }
-    .network-links a:hover {
-      color: var(--text-main);
-      transform: scale(1.15);
-    }
-    .network-item.highlight .network-links a {
-      color: rgba(6, 182, 212, 0.7);
-    }
-    .network-item.highlight .network-links a:hover {
-      color: var(--brand-cyan);
-    }
-    .network-links svg {
-      width: 16px;
-      height: 16px;
-    }
-
-    /* --- FOOTER --- */
-    footer {
-      padding: 2rem;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 80px; /* Space for floating banner */
-    }
-    footer a { color: var(--text-main); font-weight: 600; text-decoration: none; }
-    
-    /* --- FLOATING URGENCY BANNER --- */
-    .floating-urgency {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(185, 28, 28, 0.95); /* Deep red */
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 100, 100, 0.3);
-      padding: 12px 24px;
+      background: rgba(255,255,255,0.02);
+      padding: 6px 14px;
       border-radius: 100px;
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 10px 25px rgba(185, 28, 28, 0.4), 0 0 0 4px rgba(185, 28, 28, 0.1);
-      animation: bounce-subtle 2s infinite, slide-up 0.5s ease-out;
-      width: 90%;
-      max-width: 400px;
-      justify-content: space-between;
-    }
-    .floating-text {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: white;
-      line-height: 1.2;
-    }
-    .floating-btn {
-      background: white;
-      color: #b91c1c;
-      font-weight: 800;
+      border: 1px solid rgba(255,255,255,0.05);
       font-size: 0.8rem;
-      padding: 8px 16px;
-      border-radius: 100px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: transform 0.2s ease;
+      font-weight: 600;
+      transition: all 0.3s;
     }
-    .floating-btn:hover {
-      transform: scale(1.05);
+    .chip:hover {
+      background: rgba(255,255,255,0.08);
+      color: var(--text-main);
+      border-color: rgba(255,255,255,0.15);
     }
-    @keyframes bounce-subtle {
-      0%, 100% { transform: translate(-50%, 0); }
-      50% { transform: translate(-50%, -6px); }
+    .chip-green {
+      background: rgba(16, 185, 129, 0.05);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.2);
     }
-    @keyframes slide-up {
-      from { opacity: 0; bottom: -50px; }
-      to { opacity: 1; bottom: 24px; }
+    .chip-green:hover {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      border-color: rgba(16, 185, 129, 0.4);
     }
+
   </style>
 </head>
 <body>
+  <div class="ambient-cyan"></div>
+  <div class="ambient-pink"></div>
 
-  <!-- Ambient Background -->
-  <div class="ambient-glow"></div>
-  <div class="ambient-glow-2"></div>
-
-  <!-- Navbar -->
-  <nav class="nav">
-    <a href="/" class="nav-brand">
-      C8tive <span>Studio</span>
-    </a>
-    <a href="/" class="nav-back">← Kembali</a>
-  </nav>
-
-  <!-- Hero Section -->
-  <section class="hero">
-    <!-- Logo Pamulang Viral (Pastikan file pamulang-logo.jpg ada di folder viralgroup) -->
-    <div class="hero-logo-container">
-      <img src="pamulang-logo.jpg" alt="Pamulang Viral Logo" onerror="this.style.display='none'">
-    </div>
-
-    <div class="hero-badge">
-      <span class="dot"></span> Support UMKM Lokal
-    </div>
+  <div class="split-layout">
     
-    <h1>Bikin Bisnis Anda <br/><span class="text-gradient">Viral & Rame</span></h1>
-    
-    <p>Kami bantu UMKM di Pamulang & sekitarnya agar dikenal ribuan orang lewat konten TikTok & Instagram yang <b>asik, jujur, dan menggugah selera!</b></p>
-    
-    <div class="hero-actions">
-      <a href="https://wa.me/6289604171004" class="btn btn-gradient">
-        Chat MinPri di WA 💬
-      </a>
-      <a href="https://instagram.com/pamulangviral" class="btn btn-outline" target="_blank">
-        DM Instagram Kita ↗
-      </a>
-    </div>
-  </section>
-
-  <!-- Main Content -->
-  <div class="container">
-
-    <!-- Pricing / Rate Card / Barter -->
-    <section class="section" style="padding-top: 2rem;">
-      <div class="section-header">
-        <h2 class="section-title">Tertarik Untuk Direview?</h2>
-        <p class="section-desc">Pilih jalur yang paling sesuai dengan kondisi bisnis Anda saat ini.</p>
-      </div>
-
-      <div class="pricing-grid">
-        <!-- Berbayar -->
-        <div class="price-card premium">
-          <div class="price-tag">BOOKING JADWAL</div>
-          <h3>Jasa Review Cepat ⚡</h3>
-          <p>Punya budget khusus untuk promosi? Pilih jalur Booking. Tanpa perlu antri panjang, jadwal liputan bisa langsung ditentukan sesuai keinginan. Lewat jalur berbayar ini, Anda juga turut menyubsidi biaya operasional kami untuk terus membantu UMKM kecil lainnya!</p>
-          <div style="background: rgba(185, 28, 28, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); padding: 12px; border-radius: 12px; margin-bottom: 1.5rem; text-align: center;">
-            <p style="margin: 0; color: #fca5a5; font-size: 0.95rem; font-weight: 700;">🔥 TERBATAS: Sisa <span style="color: white; font-size: 1.1rem; background: #ef4444; padding: 2px 8px; border-radius: 6px; margin: 0 4px;">3 SLOT</span> promo bulan ini!</p>
-          </div>
-          <a href="https://wa.me/6289604171004?text=Halo%20MinPri,%20aku%20mau%20tanya%20harga%20dan%20booking%20jadwal%20PamulangViral%20dong!" class="btn btn-gradient">Tanya Harga & Booking Jadwal →</a>
-        </div>
-
-        <!-- Barter / Free -->
-        <div class="price-card">
-          <div class="price-tag" style="background: rgba(255,255,255,0.05);">SABAR MENANTI</div>
-          <h3>Jalur Santai / Barter 🤝</h3>
-          <p>Sedang merintis dan anggaran terbatas? Tenang saja, niat awal kami memang untuk membantu! Kami sangat <b>terbuka untuk sistem Barter atau Gratis</b>. Namun mohon pengertiannya, karena antrian saat ini mencapai <b>50+ toko</b>, sehingga Anda perlu bersabar menunggu giliran kami datang.</p>
-          <a href="https://wa.me/6289604171004?text=Halo%20MinPri,%20aku%20mau%20daftar%20antrian%20barter%20PamulangViral%20dong!" class="btn btn-outline">Daftar Antrian Barter</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Story & Stats -->
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">Dari Niat Bantu,<br/>Jadi <span class="text-yellow">Gerakan Besar.</span></h2>
-        <p class="section-desc">Berawal dari keinginan simpel kami sebagai suami-istri yang ingin melihat UMKM lokal makin laris. Kini kami didukung oleh tim videographer keren, editor andal, dan pengisi suara yang ramah!</p>
-      </div>
-
-      <div class="stats-wrapper" style="margin-top: 2rem;">
-        <div class="stats-grid">
-          <div class="stat-item">
-            <h4 class="text-gradient">300+</h4>
-            <p>UMKM Terbantu</p>
-          </div>
-          <div class="stat-item">
-            <h4 class="text-yellow">500+</h4>
-            <p>Konten Tayang</p>
-          </div>
-          <div class="stat-item">
-            <h4 class="text-green">2M+</h4>
-            <p>Total Views & Terus Lanjut</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services / How we do it (Bento Grid) -->
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">Bagaimana Kami Membantu?</h2>
-        <p class="section-desc">Anda cukup fokus pada kualitas jualan, biarkan tim Pamulang Viral yang mengurus promosi digitalnya dari A sampai Z.</p>
-      </div>
-
-      <div class="bento-grid">
-        <div class="bento-card bento-large">
-          <div class="bento-bg-icon">🎥</div>
-          <span class="bento-icon">🎥</span>
-          <h3>1. Tim Turun Langsung</h3>
-          <p>Videographer kami akan mengunjungi tempat usaha Anda. Mengambil angle terbaik, proses masak yang menggugah selera, dan suasana asli yang membuat audiens ingin langsung datang.</p>
+    <!-- LEFT SIDE: HERO -->
+    <div class="hero-side">
+      <div class="hero-brand">C8TIVE STUDIO x PAMVIL</div>
+      
+      <!-- Headline: Maksimal 5 kata -->
+      <h1 class="hero-title">Pusat Visual Utama Tangerang Selatan.</h1>
+      
+      <!-- Sub-headline: Maksimal 2 kalimat -->
+      <p class="hero-desc">Kami membantu bisnis Anda tumbuh melalui produksi visual yang jernih dan distribusi massa yang terukur. Percayakan promosi Anda kepada ahlinya untuk jangkauan yang nyata.</p>
+      
+      <!-- JARINGAN KAMI (Bottom of the left side) -->
+      <div class="network-section">
+        <div class="network-title">Jaringan Regional</div>
+        <div class="network-chips">
+          <a href="https://instagram.com/pamulangviral" target="_blank" class="chip">@pamulangviral</a>
+          <a href="https://instagram.com/tangsel.viral" target="_blank" class="chip">@tangsel.viral</a>
+          <a href="https://instagram.com/bintaroviral" target="_blank" class="chip">@bintaroviral</a>
+          <a href="https://instagram.com/sawanganviral" target="_blank" class="chip">@sawanganviral</a>
+          <a href="https://instagram.com/bsdserpongviral" target="_blank" class="chip">@bsdserpongviral</a>
+          <a href="https://instagram.com/cileungsi.viral" target="_blank" class="chip">@cileungsi.viral</a>
+          <a href="https://instagram.com/jakartaselatanviral" target="_blank" class="chip">@jakartaselatanviral</a>
+          <a href="https://instagram.com/jakbar.viral" target="_blank" class="chip">@jakbar.viral</a>
+          <a href="https://instagram.com/jaktimviral" target="_blank" class="chip">@jaktimviral</a>
+          <a href="https://instagram.com/jakpusviral" target="_blank" class="chip">@jakpusviral</a>
+          <a href="https://instagram.com/jakut.viral" target="_blank" class="chip">@jakut.viral</a>
         </div>
         
-        <div class="bento-card">
-          <div class="bento-bg-icon">✨</div>
-          <span class="bento-icon">✨</span>
-          <h3>2. Magic Editing & VO</h3>
-          <p>Video Anda akan diedit secara cinematic, dipadukan dengan <i>Voice Over</i> <b>'Desy'</b> yang sudah dikenal asik dan ramah di telinga penonton.</p>
-        </div>
-
-        <div class="bento-card">
-          <div class="bento-bg-icon">🚀</div>
-          <span class="bento-icon">🚀</span>
-          <h3>3. Posting & FYP!</h3>
-          <p>Kami tayangkan langsung di akun IG & TikTok <b>@pamulangviral</b> yang memiliki audiens lokal solid. Bersiaplah untuk menyetok bahan baku lebih banyak!</p>
+        <div class="network-title" style="margin-top: 1.5rem; color: #10b981;">Area Sentul & Bogor 🌲</div>
+        <div class="network-chips">
+          <a href="https://instagram.com/sentulbogor.id" target="_blank" class="chip chip-green">@sentulbogor.id</a>
+          <a href="https://instagram.com/staycation.io" target="_blank" class="chip chip-green">@staycation.io</a>
         </div>
       </div>
-    </section>
+    </div>
 
+    <!-- RIGHT SIDE: GATEWAY CARDS -->
+    <div class="cards-side">
+      
+      <!-- Kartu UMKM -->
+      <div class="gateway-card card-umkm">
+        <h2 class="card-title">Pamulang Viral (Solusi UMKM)</h2>
+        <p class="card-desc">Publikasi cepat dengan harga bersahabat untuk jangkauan warga lokal yang nyata dan terbukti.</p>
+        <a href="ratecard.html" class="btn btn-umkm">Lihat Paket UMKM →</a>
+      </div>
+
+      <!-- Kartu Corporate -->
+      <div class="gateway-card card-corp">
+        <h2 class="card-title">C8tive Studio (Corporate Solutions)</h2>
+        <p class="card-desc">Produksi video sinematik dan perekaman drone kelas atas dengan standar publikasi tingkat nasional untuk BUMN dan Brand Besar.</p>
+        <a href="corporate.html" class="btn btn-corp">Lihat Paket Corporate →</a>
+      </div>
+
+    </div>
+    
   </div>
-
-  <!-- Sister Networks (Additional) -->
-  <section class="section" style="padding-top: 0;">
-    <div class="container" style="text-align: center; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; padding: 3rem 2rem;">
-      <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Jangkauan Lebih Luas? <span class="text-cyan" style="color: var(--brand-cyan);">Kami Hadir di Berbagai Kota!</span></h3>
-      <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem; font-size: 1rem;">
-        Kami mengelola jaringan media komunitas di berbagai daerah untuk membantu promosi usaha Anda ke audiens yang lebih luas.
-      </p>
-      <div class="network-grid">
-        <div class="network-item highlight">
-          <span class="network-name">@pamulangviral</span>
-          <div class="network-links">
-            <a href="https://www.instagram.com/pamulangviral" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-            <a href="https://www.tiktok.com/@pamulangviral" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
-          </div>
-        </div>
-        
-        <div class="network-item">
-          <span class="network-name">@tangsel.viral</span>
-          <div class="network-links">
-            <a href="https://www.instagram.com/tangsel.viral" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-            <a href="https://www.tiktok.com/@tangsel.viral" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
-          </div>
-        </div>
-
-        <div class="network-item">
-          <span class="network-name">@bintaroviral</span>
-          <div class="network-links">
-            <a href="https://www.instagram.com/bintaroviral" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-            <a href="https://www.tiktok.com/@bintaroviral" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
-          </div>
-        </div>
-
-        <div class="network-item">
-          <span class="network-name">@sawanganviral</span>
-          <div class="network-links">
-            <a href="https://www.instagram.com/sawanganviral" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-            <a href="https://www.tiktok.com/@sawanganviral" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
-          </div>
-        </div>
-
-        <div class="network-item">
-          <span class="network-name">@bsdserpongviral</span>
-          <div class="network-links">
-            <a href="https://www.instagram.com/bsdserpongviral" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-            <a href="https://www.tiktok.com/@bsdserpongviral" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
-          </div>
-        </div>
-
-        <div class="network-item">
-          <span class="network-name">@cileungsi.viral</span>
-          <div class="network-links">
-            <a href="https://www.instagram.com/cileungsi.viral" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-            <a href="https://www.tiktok.com/@cileungsiviral" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
-          </div>
-        </div>
-
-        <div class="network-item">
-          <span class="network-name">@jakartaselatanviral</span>
-          <div class="network-links">
-            <a href="https://www.instagram.com/jakartaselatanviral" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-            <a href="https://www.tiktok.com/@jakselviral" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
-          </div>
-        </div>
-
-        <div class="network-item">
-          <span class="network-name">@jakbar.viral</span>
-          <div class="network-links">
-            <a href="https://www.instagram.com/jakbar.viral" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-            <a href="https://www.tiktok.com/@jakbarviral" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
-          </div>
-        </div>
-
-        <div class="network-item">
-          <span class="network-name">@jaktimviral</span>
-          <div class="network-links">
-            <a href="https://www.instagram.com/jaktimviral" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-            <a href="https://www.tiktok.com/@jaktimviral" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
-          </div>
-        </div>
-
-        <div class="network-item">
-          <span class="network-name">@jakpusviral</span>
-          <div class="network-links">
-            <a href="https://www.instagram.com/jakpusviral" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-            <a href="https://www.tiktok.com/@jakpusviral" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
-          </div>
-        </div>
-
-        <div class="network-item">
-          <span class="network-name">@jakut.viral</span>
-          <div class="network-links">
-            <a href="https://www.instagram.com/jakut.viral" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-            <a href="https://www.tiktok.com/@jakartautaraviral" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sentul & Bogor Expansion -->
-  <section class="section" style="padding-top: 1rem;">
-    <div class="container">
-      <div class="sentul-card">
-        <div class="sentul-glow"></div>
-        <h3 class="sentul-title">Jelajahi Potensi <span style="color: #10b981;">Sentul & Bogor</span> 🌲</h3>
-        <p class="sentul-desc">
-          Selain jaringan di kota besar, kami juga memiliki media promosi khusus pariwisata, kuliner, dan penginapan <em>staycation</em> di area Sentul dan Bogor.
-        </p>
-        
-        <div class="sentul-links">
-          <a href="https://www.instagram.com/sentulbogor.id/" target="_blank" class="sentul-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-            @sentulbogor.id
-          </a>
-          <a href="https://www.instagram.com/staycation.io/" target="_blank" class="sentul-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-            @staycation.io
-          </a>
-        </div>
-
-        <a href="https://wa.me/6282123400604" target="_blank" class="sentul-wa">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-          Chat Mimin Sentul & Staycation
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Bottom CTA -->
-  <section class="cta-bottom" style="margin-top: 0;">
-    <h2>Mari Bikin Usaha Anda <span class="text-gradient">Viral.</span></h2>
-    <p>Jangan ragu, silakan mengobrol santai dengan MinPri terlebih dahulu.</p>
-    
-    <div class="social-pill-container">
-      <a href="https://wa.me/6289604171004" class="btn btn-primary" style="width: auto;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-        WhatsApp MinPri
-      </a>
-      <a href="https://instagram.com/pamulangviral" class="btn btn-outline" style="width: auto;" target="_blank">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-        Instagram
-      </a>
-      <a href="https://tiktok.com/@pamulangviral" class="btn btn-outline" style="width: auto;" target="_blank">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
-        TikTok
-      </a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <p>Dikembangin pake hati oleh <a href="/">C8tive Studio</a>.</p>
-    <p style="margin-top: 8px;">© 2026 Pamulang Viral. Bantu UMKM Lokal Tumbuh.</p>
-  </footer>
-
-  <!-- Floating Urgency CTA -->
-  <div class="floating-urgency">
-    <div class="floating-text">
-      🔥 Sisa 3 Slot Booking<br/>
-      <span style="font-size: 0.75rem; font-weight: 400; opacity: 0.9;">Amankan jadwal promo bulan ini!</span>
-    </div>
-    <a href="https://wa.me/6289604171004?text=Halo%20MinPri,%20aku%20mau%20booking%20jadwal%20promo%20PamulangViral%20dong!" class="floating-btn">Tanya MinPri</a>
-  </div>
-
 </body>
 </html>

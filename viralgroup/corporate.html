@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Corporate & Brand Solutions | Pamvil & C8tive Studio</title>
+  
+  <link rel="icon" type="image/png" href="../pamulang-logo.jpg" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --bg-dark: #09090b;
+      --bg-card: #18181b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --brand-cyan: #06b6d4;
+      --brand-pink: #ec4899;
+      --brand-green: #10b981;
+      --brand-gold: #fbbf24;
+      --grad-gold: linear-gradient(135deg, #f59e0b, #fbbf24);
+      --grad-premium: linear-gradient(135deg, #1e1e24, #09090b);
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      top: -20vh;
+      left: -20vw;
+      width: 70vw;
+      height: 70vw;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.08) 0%, rgba(9, 9, 11, 0) 70%);
+      border-radius: 50%;
+      z-index: -1;
+      filter: blur(60px);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    /* --- NAVBAR --- */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(9, 9, 11, 0.8);
+      backdrop-filter: blur(20px);
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .nav-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      color: var(--brand-gold);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+    .nav-back {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 8px 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 1.5rem 2rem;
+    }
+
+    /* --- HEADER --- */
+    .header-section {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .header-section h1 {
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      margin-bottom: 1rem;
+    }
+    .text-gold {
+      background: var(--grad-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .grid-title {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 0.5rem;
+    }
+
+    /* --- GEARS / FACILITIES --- */
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    .gear-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .gear-card:hover { transform: translateY(-5px); border-color: rgba(251, 191, 36, 0.3); }
+    .gear-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .gear-title { color: var(--text-main); font-weight: 800; margin-bottom: 0.5rem; font-size: 1.2rem; }
+    .gear-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* --- PACKAGES GRID --- */
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    @media (min-width: 768px) {
+      .pkg-grid { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    .pkg-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .pkg-card.premium {
+      background: var(--grad-premium);
+      border: 2px solid rgba(251, 191, 36, 0.4);
+      position: relative;
+    }
+    .pkg-card.premium::after {
+      content: 'PALING DIMINATI';
+      position: absolute;
+      top: -15px; right: 2rem;
+      background: var(--grad-gold);
+      color: #000;
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 6px 16px;
+      border-radius: 100px;
+    }
+    .pkg-name { font-size: 1.6rem; margin-bottom: 0.5rem; color: var(--text-main); }
+    .pkg-card.premium .pkg-name { color: var(--brand-gold); }
+    .pkg-desc { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.5; }
+    .price-new { font-size: 2.2rem; font-family: 'Space Grotesk', sans-serif; font-weight: 900; color: var(--text-main); line-height: 1.1; margin-bottom: 1.5rem; }
+    
+    .features-list { list-style: none; margin-bottom: 2rem; flex-grow: 1; }
+    .features-list li {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+    .features-list li svg { color: var(--brand-gold); flex-shrink: 0; margin-top: 4px; }
+
+    /* --- ADD ONS TABLE --- */
+    .addons-wrapper {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 4rem;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 1.5rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    th { color: var(--brand-gold); font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; }
+    .addon-name { font-weight: 800; font-size: 1.1rem; display: block; margin-bottom: 4px; }
+    .addon-desc { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; }
+    .addon-price { font-weight: 900; font-size: 1.2rem; font-family: 'Space Grotesk', sans-serif; white-space: nowrap; }
+
+    /* --- B2B INVOICE INFO --- */
+    .b2b-info {
+      background: rgba(251, 191, 36, 0.05);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-bottom: 4rem;
+      text-align: center;
+    }
+    .b2b-info h3 { font-size: 1.5rem; color: var(--brand-gold); margin-bottom: 1rem; }
+    .b2b-info p { color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; max-width: 800px; margin: 0 auto; }
+
+    /* --- FAQ --- */
+    .faq-grid {
+      display: grid;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+    }
+    .faq-q {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--brand-cyan);
+      margin-bottom: 0.8rem;
+    }
+    .faq-a {
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: 1.05rem;
+    }
+
+    /* --- CTA BUTTONS --- */
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center;
+      padding: 14px 20px; border-radius: 100px;
+      font-weight: 800; text-decoration: none; cursor: pointer; transition: all 0.3s;
+      width: 100%; border: none; font-size: 1rem;
+    }
+    .btn-gold { background: var(--grad-gold); color: #000; }
+    .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(251, 191, 36, 0.2); }
+    .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white; }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <nav class="nav">
+    <a href="/viralgroup/" class="nav-brand">C8TIVE STUDIO</a>
+    <a href="/viralgroup/" class="nav-back">← Kembali</a>
+  </nav>
+
+  <div class="container">
+    <div class="header-section">
+      <div style="font-size: 0.9rem; color: var(--brand-gold); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem;">Layanan Eksklusif</div>
+      <h1>Corporate & <span class="text-gold">Brand Solutions</span></h1>
+      <p style="color: var(--text-muted); max-width: 700px; margin: 0 auto; font-size: 1.15rem;">Standar produksi profesional yang digabung dengan kekuatan distribusi jaringan viral lokal. Didesain khusus untuk kebutuhan B2B, BUMN, dan Brand Nasional.</p>
+    </div>
+
+    <!-- 1. STANDAR PRODUKSI KELAS ATAS -->
+    <h2 class="grid-title" style="text-align: center; border: none; margin-bottom: 2rem;">Bagian Pertama: Standar Produksi Kelas Atas</h2>
+    <div class="gear-grid">
+      <div class="gear-card">
+        <div class="gear-icon">📷</div>
+        <div class="gear-title">Kamera Pro</div>
+        <div class="gear-desc">Menggunakan lini iPhone Pro Max hingga Sony/Canon Mirrorless.</div>
+      </div>
+      <div class="gear-card">
+        <div class="gear-icon">🚁</div>
+        <div class="gear-title">Aerial & Drone</div>
+        <div class="gear-desc">Tersedia lini drone DJI Neo 2 untuk indoor dan DJI Mini 4 untuk area luas.</div>
+      </div>
+      <div class="gear-card">
+        <div class="gear-icon">🎙️</div>
+        <div class="gear-title">Audio & Scoring</div>
+        <div class="gear-desc">Perekaman suara jernih menggunakan mikrofon nirkabel profesional dan tata musik khusus.</div>
+      </div>
+      <div class="gear-card">
+        <div class="gear-icon">🎬</div>
+        <div class="gear-title">Post-Production</div>
+        <div class="gear-desc">Pengeditan sinematik dengan pewarnaan video tingkat lanjut dan sesi peninjauan klien.</div>
+      </div>
+    </div>
+
+    <!-- 2. PILIHAN PAKET -->
+    <h2 class="grid-title">Bagian Kedua: Pilihan Paket Corporate</h2>
+    <div class="pkg-grid">
+      
+      <!-- Paket 1 -->
+      <div class="pkg-card">
+        <div class="pkg-name">Standard B2B</div>
+        <p class="pkg-desc">Produksi kasual yang cepat, efisien, dan tetap elegan untuk kebutuhan publikasi kilat.</p>
+        <div class="price-new">Mulai Rp1.500.000</div>
+        
+        <ul class="features-list">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <div>Fasilitas menggunakan <b>iPhone Pro Series</b></div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <div>Tayang di 1 akun utama Pamulang Viral</div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <div>Mirroring ke platform lain (TikTok/FB)</div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <div>1x Sesi preview sebelum tayang</div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <div>Maksimal 2x revisi minor</div></li>
+        </ul>
+        <button class="btn btn-outline" onclick="bookCorporate('Standard B2B (1.5jt)')">Ambil Paket Ini</button>
+      </div>
+
+      <!-- Paket 2 -->
+      <div class="pkg-card premium">
+        <div class="pkg-name">Premium Mobile Aerial</div>
+        <p class="pkg-desc">Kombinasi visual darat dan udara yang memanjakan mata audiens.</p>
+        <div class="price-new">Mulai Rp3.500.000</div>
+        
+        <ul class="features-list">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <div>Fasilitas menggunakan <b>iPhone Pro Series</b> ditambah rekaman udara Drone <b>DJI Neo 2</b></div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <div>Tayang serentak di <b>2 akun besar</b></div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <div>Garansi <b>Pin Post 1 Minggu</b></div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <div>1x Sesi preview sebelum tayang</div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <div>Maksimal 2x revisi minor</div></li>
+        </ul>
+        <button class="btn btn-gold" onclick="bookCorporate('Premium Mobile Aerial (3.5jt)')">Ambil Paket Ini</button>
+      </div>
+
+      <!-- Paket 3 -->
+      <div class="pkg-card">
+        <div class="pkg-name">Cinematic Enterprise</div>
+        <p class="pkg-desc">Dikhususkan untuk BUMN, Kampus, atau Brand Nasional. Harga akhir menyesuaikan tingkat kerumitan syuting dan kebutuhan produksi di lapangan.</p>
+        <div class="price-new" style="font-size: 1.8rem;">Mulai Rp7.500.000<br><span style="font-size: 1rem; color: var(--text-muted); font-weight: normal; font-family: 'Outfit', sans-serif;">(Custom Quotation)</span></div>
+        
+        <ul class="features-list">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <div>Fasilitas menggunakan Kamera Mirrorless <b>Sony/Canon</b> + Drone <b>DJI Mini 4</b> untuk area luas</div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <div>Audio Profesional & Advanced Color Grading</div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <div>Sudah termasuk <b>1 Talent Utama</b></div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <div>Tayang serentak 2 akun besar + Pin Post 1 Minggu</div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <div>1x Sesi preview & Maksimal 2x revisi minor</div></li>
+        </ul>
+        <button class="btn btn-outline" onclick="bookCorporate('Cinematic Enterprise (Custom)')">Konsultasi Paket Ini</button>
+      </div>
+
+    </div>
+
+    <!-- 3. ADD ONS -->
+    <h2 class="grid-title">Bagian Ketiga: Add-ons dan Kebutuhan Ekstra</h2>
+    <div class="addons-wrapper">
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <span class="addon-name">Pembelian Raw Footage (File Mentah)</span>
+              <span class="addon-desc">Klien mendapatkan seluruh video mentah tanpa proses editing.</span>
+            </td>
+            <td class="addon-price">Rp1.000.000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="addon-name">Tambahan Talent Video</span>
+              <span class="addon-desc">Penambahan wajah atau aktor di depan kamera.</span>
+            </td>
+            <td class="addon-price">Rp500.000 <span style="font-size: 0.9rem; font-weight: 400; color: var(--text-muted);">/ orang</span></td>
+          </tr>
+          <tr>
+            <td style="border-bottom: none;">
+              <span class="addon-name">Ekstra Pin Post Mingguan</span>
+              <span class="addon-desc">Memperpanjang masa tayang video di baris paling atas profil.</span>
+            </td>
+            <td class="addon-price" style="border-bottom: none;">Rp250.000 <span style="font-size: 0.9rem; font-weight: 400; color: var(--text-muted);">/ minggu</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4. B2B INVOICE INFO -->
+    <h2 class="grid-title">Bagian Keempat: Administrasi B2B</h2>
+    <div class="b2b-info">
+      <h3>Invoice & Pajak</h3>
+      <p>Harga yang tertera di seluruh paket layanan kami adalah <b>Harga Net</b>. Pamulang Viral dan C8tive Studio akan menerbitkan <b>Invoice Resmi</b> untuk mempermudah administrasi Anda. Segala bentuk potongan pajak perusahaan menjadi tanggungan klien sepenuhnya di luar harga kesepakatan.</p>
+    </div>
+
+    <!-- 5. FAQ -->
+    <h2 class="grid-title">Bagian Kelima: Pertanyaan Sering Ditanya (Q&A)</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-q">Q: Apa yang dimaksud dengan maksimal 2x revisi minor?</div>
+        <div class="faq-a">A: Revisi minor mencakup perubahan teks tulisan di dalam video, penggantian musik latar, atau pemotongan durasi adegan tertentu. Permintaan syuting ulang tidak termasuk dalam revisi minor dan akan dikenakan biaya produksi baru.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q: Bagaimana sistem pembayarannya?</div>
+        <div class="faq-a">A: Kami menerapkan sistem pembayaran DP 50% untuk mengamankan jadwal syuting, dan pelunasan wajib dibayarkan sebelum video ditayangkan ke publik secara resmi.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q: Apakah harga bisa nego jika ambil kontrak jangka panjang?</div>
+        <div class="faq-a">A: Sangat bisa. Silakan hubungi tim kami untuk mendiskusikan paket <i>retainer</i> bulanan dengan harga yang lebih efisien dan penjadwalan yang lebih tertata.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 1rem; border-top: 1px solid rgba(255,255,255,0.05);">
+    <p>© 2026 Pamulang Viral - C8tive Studio. Divisi Corporate & Enterprise.</p>
+  </footer>
+
+  <script>
+    function bookCorporate(item) {
+      const waUrl = `https://wa.me/6289604171004?text=${encodeURIComponent('Halo Tim C8tive Studio, saya dari perwakilan perusahaan ingin mengambil layanan: ' + item + '. Boleh minta info prosedurnya?')}`;
+      window.open(waUrl, '_blank');
+    }
+  </script>
+</body>
+</html>

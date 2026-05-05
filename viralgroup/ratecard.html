@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ratecard & Media Kit | Pamulang Viral</title>
+  
+  <link rel="icon" type="image/png" href="pamulang-logo.jpg" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --bg-dark: #09090b;
+      --bg-card: #18181b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --brand-cyan: #06b6d4;
+      --brand-pink: #ec4899;
+      --brand-green: #10b981;
+      --brand-yellow: #eab308;
+      --grad-primary: linear-gradient(135deg, var(--brand-cyan), var(--brand-pink));
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      top: -20vh;
+      left: -20vw;
+      width: 70vw;
+      height: 70vw;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, rgba(9, 9, 11, 0) 70%);
+      border-radius: 50%;
+      z-index: -1;
+      filter: blur(60px);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.1;
+      font-weight: 800;
+    }
+    
+    .text-gradient {
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    /* --- NAVBAR --- */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(9, 9, 11, 0.7);
+      backdrop-filter: blur(20px);
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .nav-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+    .nav-back {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 8px 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 6rem 1.5rem 2rem;
+    }
+
+    /* --- HEADER --- */
+    .header-section {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .header-section h1 {
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      margin-bottom: 1rem;
+    }
+    .notice-box {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px dashed rgba(16, 185, 129, 0.4);
+      color: #10b981;
+      padding: 12px 20px;
+      border-radius: 12px;
+      display: inline-block;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    /* --- COUNTDOWN STYLING --- */
+    .urgency-banner {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.05));
+      border: 2px solid rgba(239, 68, 68, 0.4);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(239, 68, 68, 0.1);
+    }
+    .urgency-banner::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #ef4444, transparent);
+      animation: scan 2s linear infinite;
+    }
+    @keyframes scan {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .urgency-title {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #fca5a5;
+      margin-bottom: 0.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .countdown-timer {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    @media (min-width: 480px) {
+      .countdown-timer { gap: 1rem; }
+    }
+    .time-box {
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 12px;
+      padding: 10px;
+      min-width: 65px;
+    }
+    @media (min-width: 480px) {
+      .time-box { padding: 12px; min-width: 80px; }
+    }
+    .time-value {
+      font-size: 1.8rem;
+      font-weight: 900;
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1;
+      color: white;
+    }
+    @media (min-width: 480px) {
+      .time-value { font-size: 2.2rem; }
+    }
+    .time-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: #fca5a5;
+      letter-spacing: 1px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* --- VALUE PROPOSITION BANNER --- */
+    .value-prop {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(9, 9, 11, 0));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 3rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .value-prop { flex-direction: row; align-items: center; padding: 2rem; }
+    }
+    .value-prop-icon {
+      font-size: 3.5rem;
+      background: rgba(16, 185, 129, 0.2);
+      width: 80px; height: 80px;
+      display: flex; justify-content: center; align-items: center;
+      border-radius: 50%; flex-shrink: 0;
+      margin: 0 auto;
+    }
+    .value-prop-text h3 {
+      font-size: 1.3rem;
+      color: #34d399;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    @media (min-width: 640px) {
+      .value-prop-text h3 { text-align: left; font-size: 1.5rem; }
+    }
+    .value-prop-text p {
+      font-size: 1.05rem;
+      color: var(--text-main);
+      line-height: 1.6;
+      text-align: center;
+    }
+    @media (min-width: 640px) {
+      .value-prop-text p { text-align: left; }
+    }
+    .value-prop-text p b { color: #10b981; }
+
+    /* --- PACKAGES GRID --- */
+    .grid-title {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid rgba(255,255,255,0.1);
+      padding-bottom: 0.5rem;
+    }
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem; /* Lebihin jarak biar gak sumpek */
+      margin-bottom: 4rem;
+    }
+    @media (min-width: 768px) {
+      .pkg-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .pkg-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .pkg-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.2); }
+    
+    /* PAKET LARIS HIGHLIGHT */
+    .pkg-card.popular {
+      background: linear-gradient(180deg, rgba(6, 182, 212, 0.15) 0%, rgba(24, 24, 27, 0.9) 100%);
+      border: 2px solid rgba(6, 182, 212, 0.6);
+      box-shadow: 0 10px 40px rgba(6, 182, 212, 0.2);
+      position: relative;
+      transform: scale(1.03);
+      z-index: 10;
+      margin-top: 1rem;
+    }
+    @media (max-width: 768px) {
+      .pkg-card.popular { transform: scale(1); margin-top: 1.5rem; }
+    }
+    .pkg-card.popular:hover { transform: scale(1.05) translateY(-5px); }
+    @media (max-width: 768px) {
+      .pkg-card.popular:hover { transform: translateY(-5px); }
+    }
+    .pkg-card.popular::after {
+      content: '🔥 PALING DIREKOMENDASIKAN';
+      position: absolute;
+      top: -18px; left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--brand-pink), var(--brand-cyan));
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 900;
+      padding: 8px 24px;
+      border-radius: 100px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+    }
+    
+    .pkg-name { font-size: 1.6rem; margin-bottom: 0.5rem; line-height: 1.2; }
+    .pkg-desc { color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem; flex-grow: 1; }
+    .pkg-price {
+      margin-bottom: 1.5rem;
+    }
+    .price-old { text-decoration: line-through; color: var(--text-muted); font-size: 1rem; }
+    .price-new { font-size: 2.2rem; font-family: 'Space Grotesk', sans-serif; font-weight: 900; color: var(--brand-yellow); line-height: 1; }
+    
+    .features-list { list-style: none; margin-bottom: 1.5rem; }
+    .features-list li {
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .features-list li svg { color: #10b981; flex-shrink: 0; }
+
+    /* --- ADD ONS TABLE --- */
+    .addon-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 4rem;
+    }
+    .addon-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .addon-table th, .addon-table td {
+      padding: 1.2rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .addon-table th {
+      background: rgba(255,255,255,0.02);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .addon-table td { font-size: 1rem; }
+    .col-paket { color: var(--brand-yellow); font-weight: 700; font-size: 1.1rem !important; }
+    .col-non { color: var(--text-muted); }
+    .addon-name { font-weight: 800; color: var(--text-main); display: block; margin-bottom: 4px; font-size: 1.1rem; }
+    .addon-desc { font-size: 0.9rem; color: var(--text-muted); font-weight: 400; line-height: 1.4; }
+    
+    @media (max-width: 640px) {
+      .addon-table, .addon-table tbody, .addon-table tr, .addon-table th, .addon-table td {
+        display: block; width: 100%;
+      }
+      .addon-table tr { border-bottom: 2px solid rgba(255,255,255,0.1); padding: 1.2rem 0; }
+      .addon-table th { display: none; }
+      .addon-table td { border: none; padding: 0.5rem 1.2rem; }
+      .addon-table td:nth-child(2)::before { content: 'Harga (Jalur Paket): '; font-size: 0.85rem; color: var(--brand-yellow); display: block; margin-bottom: 2px;}
+      .addon-table td:nth-child(3)::before { content: 'Harga (Barter/Non Paket): '; font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 2px;}
+    }
+
+    /* --- CTA BUTTONS --- */
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center;
+      padding: 16px 24px; border-radius: 100px;
+      font-weight: 800; text-decoration: none; cursor: pointer; transition: all 0.3s;
+      width: 100%; border: none; font-size: 1.05rem;
+    }
+    .btn-gradient { background: var(--grad-primary); color: white; }
+    .btn-gradient:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(6, 182, 212, 0.3); }
+    .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white; }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+    /* --- TESTIMONIALS & FAQ --- */
+    .testi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    @media (min-width: 640px) {
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .testi-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(24, 24, 27, 0.8));
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 16px;
+      padding: 1.5rem;
+      position: relative;
+    }
+    .testi-card::before {
+      content: '💬';
+      position: absolute;
+      top: -12px; left: 1rem;
+      font-size: 1.5rem;
+      background: var(--bg-dark);
+      border-radius: 50%;
+      padding: 0 4px;
+    }
+    .testi-text {
+      font-size: 1.05rem;
+      color: var(--text-main);
+      font-style: italic;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+    .testi-author {
+      font-size: 0.95rem;
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 4rem;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+    .faq-q {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--brand-yellow);
+      margin-bottom: 0.75rem;
+      display: flex;
+      gap: 8px;
+    }
+    .faq-q::before { content: 'Q:'; color: rgba(255,255,255,0.4); }
+    .faq-a {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      display: flex;
+      gap: 8px;
+    }
+    .faq-a::before { content: 'A:'; color: rgba(255,255,255,0.4); font-weight: 800; }
+
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <nav class="nav">
+    <a href="/viralgroup/" class="nav-brand">Pamulang Viral</a>
+    <a href="/viralgroup/" class="nav-back">← Kembali</a>
+  </nav>
+
+  <div class="container">
+    <div class="header-section">
+      <div class="notice-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 6px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        Semua Postingan Otomatis Mirroring ke IG, TikTok & Facebook!
+      </div>
+      <h1>Ratecard & <span class="text-gradient">Media Kit</span></h1>
+      <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 1.1rem;">Pilih paket yang paling pas dengan budget promosi bisnis Anda. Tim kami siap memberikan hasil liputan terbaik.</p>
+    </div>
+
+    <!-- URGENCY BANNER -->
+    <div class="urgency-banner">
+      <div class="urgency-title">🔥 TERBATAS: Sisa 3 SLOT promo bulan ini!</div>
+      <p style="color: white; font-size: 1.05rem; margin: 0;">Amankan jadwal promosi Anda sebelum slot antrian ditutup minggu ini.</p>
+      <div class="countdown-timer">
+        <div class="time-box">
+          <div class="time-value" id="cd-days">00</div>
+          <div class="time-label">Hari</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="cd-hours">00</div>
+          <div class="time-label">Jam</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="cd-mins">00</div>
+          <div class="time-label">Menit</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="cd-secs">00</div>
+          <div class="time-label">Detik</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VALUE PROPOSITION -->
+    <div class="value-prop">
+      <div class="value-prop-icon">🤝</div>
+      <div class="value-prop-text">
+        <h3>Bayangkan Harga Semurah Ini!</h3>
+        <p>Paket kami sudah mencakup <b>Biaya Kunjungan Shooting</b>, <b>Editing Professional</b>, <b>Voice Over</b>, hingga <b>Scripting</b>. Di agensi lain biayanya bisa jutaan, tapi bersama Pamulang Viral, Anda hanya perlu bayar harga terjangkau dan sediakan produk/makanan <i>free</i> untuk tim kami *cipcip* di lokasi. <b>Murah Banget Kan?</b></p>
+      </div>
+    </div>
+
+    <!-- PAKET UTAMA -->
+    <h2 class="grid-title">1. Paket Promosi (Berbayar)</h2>
+    <div class="pkg-grid">
+      <!-- Paket Tangsel -->
+      <div class="pkg-card">
+        <div class="pkg-name">Paket @tangsel.viral <span style="font-size: 0.75rem; background: rgba(236, 72, 153, 0.15); color: #f9a8d4; padding: 4px 10px; border-radius: 100px; vertical-align: middle;">PROMO</span></div>
+        <p class="pkg-desc">Tayang eksklusif di akun @tangsel.viral.</p>
+        <div class="pkg-price">
+          <div class="price-old">Rp299.000</div>
+          <div class="price-new">Rp150k</div>
+        </div>
+        <ul class="features-list">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Kunjungan Tim & Liputan</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Video Edit Jadi + VO</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Mirroring IG, TikTok, FB</li>
+        </ul>
+        <button class="btn btn-outline" onclick="book('Paket @tangsel.viral (Rp150k)')">Amankan Slot</button>
+      </div>
+
+      <!-- Paket Pamvil -->
+      <div class="pkg-card">
+        <div class="pkg-name">Paket @pamulangviral</div>
+        <p class="pkg-desc">Tayang eksklusif di akun @pamulangviral.</p>
+        <div class="pkg-price">
+          <div class="price-old">Rp399.000</div>
+          <div class="price-new">Rp300k</div>
+        </div>
+        <ul class="features-list">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Kunjungan Tim & Liputan</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Video Edit Jadi + VO</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Mirroring IG, TikTok, FB</li>
+        </ul>
+        <button class="btn btn-outline" onclick="book('Paket @pamulangviral (Rp300k)')">Amankan Slot</button>
+      </div>
+
+      <!-- Paket Laris -->
+      <div class="pkg-card popular">
+        <div class="pkg-name">Paket Laris</div>
+        <p class="pkg-desc" style="color: white; font-weight: 600;">Dibuatkan <b style="color: var(--brand-cyan);">3 versi video berbeda</b> (Editing, VO & Musik beda) untuk tiap akun tayang!</p>
+        <div class="pkg-price">
+          <div class="price-old">Rp699.000</div>
+          <div class="price-new">Rp400k <span style="font-size: 1rem; color: #10b981; background: rgba(16, 185, 129, 0.15); padding: 4px 12px; border-radius: 8px; vertical-align: middle; margin-left: 8px; border: 1px solid rgba(16,185,129,0.3);">Hemat 300Rb!</span></div>
+        </div>
+        <ul class="features-list">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Tayang @pamulangviral (Versi 1)</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Tayang @tangsel.viral (Versi 2)</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <b style="color: var(--brand-cyan);">Bonus 1 Akun Viral Lainnya (Versi 3)</b></li>
+        </ul>
+        <button class="btn btn-gradient" onclick="book('Paket Laris (Rp400k)')">Amankan Slot Laris</button>
+      </div>
+
+      <!-- Paket Komplit -->
+      <div class="pkg-card">
+        <div class="pkg-name">Paket Komplit</div>
+        <p class="pkg-desc">Coverage penuh ditambah bonus interaksi Live Streaming.</p>
+        <div class="pkg-price">
+          <div class="price-old">Rp999.000</div>
+          <div class="price-new">Rp700k</div>
+        </div>
+        <ul class="features-list">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Tayang di 2 Akun Area</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Sesi Live Streaming Khusus</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Mirroring Semua Platform</li>
+        </ul>
+        <button class="btn btn-outline" onclick="book('Paket Komplit (Rp700k)')">Amankan Slot</button>
+      </div>
+    </div>
+
+    <!-- ADD ONS -->
+    <h2 class="grid-title">2. Add-ons & Extra</h2>
+    <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem;">Klien yang sudah mengambil Paket Promosi di atas mendapatkan Harga Khusus untuk Add-on dibanding klien jalur Barter/Gratis.</p>
+    
+    <div class="addon-card">
+      <table class="addon-table">
+        <thead>
+          <tr>
+            <th>Layanan Extra</th>
+            <th>Harga (Khusus Paket)</th>
+            <th>Harga (Barter / Non-Paket)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="addon-name">Pin Post Sosmed <span style="color: white; font-size: 0.75rem; background: #ef4444; padding: 3px 8px; border-radius: 4px; margin-left: 6px;">Slot Terbatas</span></span>
+              <span class="addon-desc">Video dipin di baris teratas profil selama 1 minggu.</span>
+            </td>
+            <td class="col-paket">Rp200.000</td>
+            <td class="col-non">Rp300.000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="addon-name">Tambah Akun Tayang</span>
+              <span class="addon-desc">Pilihan: Bintaro, BSD, Sawangan, Cileungsi. (Harga per akun)</span>
+            </td>
+            <td class="col-paket">Rp100.000</td>
+            <td class="col-non">Rp150.000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="addon-name">Story Post (24 Jam)</span>
+              <span class="addon-desc">Promosi via Instastory Pamulang & Tangsel Viral.</span>
+            </td>
+            <td class="col-paket">Rp50.000</td>
+            <td class="col-non">Rp100.000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="addon-name">Mentahan Video Raw</span>
+              <span class="addon-desc">Dikirim via link cloud drive. (Tanpa editing)</span>
+            </td>
+            <td class="col-paket">Rp100.000</td>
+            <td class="col-non">Rp100.000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="addon-name">Video Edit Clean</span>
+              <span class="addon-desc">Video hasil edit (Tanpa Text, VO, dan Music).</span>
+            </td>
+            <td class="col-paket">Rp50.000</td>
+            <td class="col-non">Rp50.000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="addon-name">Revisi Video (Major)</span>
+              <span class="addon-desc">Revisi minor (Typo/Caption) GRATIS. Revisi video berbayar.</span>
+            </td>
+            <td class="col-paket">Rp50.000 <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/ 5 detik</span></td>
+            <td class="col-non">Rp50.000 <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/ 5 detik</span></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="addon-name">Lisensi Boost Ads</span>
+              <span class="addon-desc">Izin video diboost/diiklankan dari akun anda.</span>
+            </td>
+            <td class="col-paket">Rp50.000</td>
+            <td class="col-non">Rp100.000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- EKSPANSI JARINGAN LOKAL -->
+    <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(9, 9, 11, 0)); border: 1px dashed rgba(16, 185, 129, 0.4); border-radius: 20px; padding: 2.5rem 2rem; margin-bottom: 4rem; text-align: center;">
+      <h3 style="font-size: 1.8rem; color: #34d399; margin-bottom: 1rem; font-family: 'Space Grotesk', sans-serif;">Punya Target Pasar di Daerah Lain?</h3>
+      <p style="color: var(--text-muted); max-width: 650px; margin: 0 auto 1.5rem; font-size: 1.05rem;">
+        Kami punya banyak jaringan lokal untuk menjangkau pembeli di sekitar Anda. Anda bisa tambah penayangan di tempat-tempat ini supaya makin banyak orang yang lihat jualan Anda.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+        <span style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 100px; font-weight: 600; color: var(--text-main);">🌲 Sentul & Bogor</span>
+        <span style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 100px; font-weight: 600; color: var(--text-main);">🏢 Bintaro & BSD</span>
+        <span style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 100px; font-weight: 600; color: var(--text-main);">🏘️ Sawangan & Cileungsi</span>
+      </div>
+      <div style="margin-top: 2rem;">
+        <button class="btn btn-outline" style="max-width: 300px; border-color: rgba(16, 185, 129, 0.4); color: #34d399; padding: 12px 20px; font-size: 1rem;" onclick="book('Tambah Akun di Jaringan Viral Lainnya')">Tanya Admin Tersedia Dimana Saja</button>
+      </div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <h2 class="grid-title">3. Apa Kata Mereka?</h2>
+    <div class="testi-grid" style="margin-bottom: 1.5rem;">
+      <div class="testi-card">
+        <p class="testi-text">"Gila min, semenjak video tayang di Pamulang Viral, warung saya antri terus dari buka sampe tutup! Terpaksa nambah stok ayam 2x lipat."</p>
+        <div class="testi-author">Ayam Bakar Madu (Pamulang)</div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-text">"Puas banget sama hasil videonya, elegan dan bikin ngiler. Desy VO-nya enak banget didenger. Modal 400rb balik modal di hari pertama tayang!"</p>
+        <div class="testi-author">Owner Coffeeshop (Pamulang)</div>
+      </div>
+    </div>
+    <div style="text-align: center; margin-bottom: 4rem;">
+      <a href="https://www.instagram.com/stories/highlights/18087292961106626/" target="_blank" class="btn btn-outline" style="max-width: 320px; display: inline-flex; gap: 8px; border-color: rgba(236, 72, 153, 0.4); color: #f9a8d4; font-size: 0.95rem;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        Cek Testimoni Lain di IG
+      </a>
+    </div>
+
+    <!-- FAQ -->
+    <h2 class="grid-title">4. Pertanyaan Sering Ditanya (FAQ)</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Bayarnya kapan min?</div>
+        <div class="faq-a"><div>Pembayaran harus <b>LUNAS maksimal H-2</b> sebelum hari liputan. Tim kami (25+ orang) memiliki jadwal yang sangat padat, jadi pelunasan di awal memastikan jadwal liputan Anda aman terkunci.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Syarat produk untuk tim liputan?</div>
+        <div class="faq-a"><div>Cukup sediakan menu atau produk andalan toko Anda yang mau divideoin untuk dicicipi dan dinikmati tim kami (maksimal 2 orang) secara <b style="color: #fca5a5;">GRATIS</b> di lokasi.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Kapan videonya tayang?</div>
+        <div class="faq-a"><div>Estimasi proses editing maksimal <b>3-5 hari kerja</b> setelah liputan selesai. Video akan langsung kami tayangkan di akun agar segera viral! Tidak ada sesi preview untuk mempercepat proses tayang.</div></div>
+      </div>
+    </div>
+
+    <!-- IKLAN MEWAH -->
+    <div style="background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(9, 9, 11, 0)); border: 2px dashed rgba(236, 72, 153, 0.4); border-radius: 20px; padding: 3rem 2rem; text-align: center; margin-bottom: 4rem;">
+      <h3 style="font-size: 2rem; margin-bottom: 1rem;">Butuh Iklan Mewah & Professional?</h3>
+      <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 1.5rem; font-size: 1.1rem;">Tim kreatif C8tive Studio siap mengeksekusi ide liar Anda. Mulai dari cinematic ads, talent khusus, hingga commercial video set.</p>
+      <div style="font-size: 1.8rem; font-weight: 900; color: var(--brand-pink); margin-bottom: 2rem;">Budget 1.5 - 10 Juta <span style="font-size: 1rem; font-weight: 400; color: var(--text-muted);">(S&K Berlaku)</span></div>
+      <a href="corporate.html" class="btn btn-outline" style="max-width: 350px; border-color: rgba(236, 72, 153, 0.4); color: #f9a8d4; font-size: 1.1rem; display: inline-flex; justify-content: center;">Konsultasi Project Custom</a>
+    </div>
+
+  </div>
+
+  <footer style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 1rem; border-top: 1px solid rgba(255,255,255,0.05);">
+    <p>© 2026 Pamulang Viral - C8tive Studio.</p>
+  </footer>
+
+  <script>
+    function book(item) {
+      const waUrl = `https://wa.me/6289604171004?text=${encodeURIComponent('Halo MinPri, aku tertarik sama ' + item + ' di Ratecard. Boleh minta info lebih lanjut dan booking jadwalnya?')}`;
+      window.open(waUrl, '_blank');
+    }
+
+    // Countdown Logic (Resets every Sunday at 23:59:59)
+    function updateCountdown() {
+      const now = new Date();
+      // Get next Sunday
+      const nextSunday = new Date(now);
+      nextSunday.setDate(now.getDate() + (7 - now.getDay()) % 7);
+      if (now.getDay() === 0 && now.getHours() === 23 && now.getMinutes() >= 59) {
+        // If it's Sunday 23:59+, target next Sunday
+        nextSunday.setDate(nextSunday.getDate() + 7);
+      }
+      nextSunday.setHours(23, 59, 59, 999);
+      
+      const diff = nextSunday - now;
+      
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / 1000 / 60) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+      
+      const elDays = document.getElementById('cd-days');
+      if (elDays) {
+        elDays.innerText = days.toString().padStart(2, '0');
+        document.getElementById('cd-hours').innerText = hours.toString().padStart(2, '0');
+        document.getElementById('cd-mins').innerText = minutes.toString().padStart(2, '0');
+        document.getElementById('cd-secs').innerText = seconds.toString().padStart(2, '0');
+      }
+    }
+    
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
