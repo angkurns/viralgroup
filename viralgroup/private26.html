@@ -2,299 +2,654 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>INTERNAL ONLY: Pamvil Sales Playbook</title>
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Playbook — Pamulang Viral</title>
+
   <link rel="icon" type="image/png" href="../pamulang-logo.jpg" />
-  
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet" />
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    
+
     :root {
-      --bg-dark: #09090b;
-      --bg-card: #18181b;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --brand-cyan: #06b6d4;
-      --brand-pink: #ec4899;
-      --brand-green: #10b981;
-      --brand-yellow: #eab308;
-      --brand-purple: #8b5cf6;
-      --grad-primary: linear-gradient(135deg, var(--brand-purple), var(--brand-pink));
+      --bg: #f5f5f7;
+      --bg-white: #ffffff;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #aeaeb2;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --accent-blue: #0071e3;
+      --accent-green: #30d158;
+      --accent-red: #ff3b30;
+      --accent-orange: #ff9f0a;
+      --tag-red-bg: #fff0ee;
+      --tag-red-text: #c0392b;
+      --tag-green-bg: #edfbf1;
+      --tag-green-text: #1a7f3c;
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: 'Outfit', sans-serif;
-      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Warning Banner */
-    .internal-banner {
-      background: #ef4444;
+    /* --- CONFIDENTIAL BAR --- */
+    .conf-bar {
+      background: var(--accent-red);
       color: white;
       text-align: center;
-      padding: 10px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      letter-spacing: 2px;
+      padding: 9px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
+    }
+
+    /* --- NAV --- */
+    .nav {
+      background: rgba(245, 245, 247, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 100;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem;
-    }
-
-    .header-section {
-      text-align: center;
-      margin-bottom: 3rem;
-    }
-    .header-section h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-family: 'Space Grotesk', sans-serif;
-      margin-bottom: 1rem;
-      background: var(--grad-primary);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid rgba(139, 92, 246, 0.2);
-      border-radius: 20px;
-      padding: 2.5rem;
-      margin-bottom: 2.5rem;
-      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.05);
-    }
-    
-    .card-title {
-      font-size: 1.6rem;
-      font-family: 'Space Grotesk', sans-serif;
-      color: var(--brand-purple);
-      margin-bottom: 1.5rem;
+      z-index: 50;
+      padding: 0 24px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-      padding-bottom: 0.8rem;
+      justify-content: space-between;
+      height: 52px;
+    }
+    .nav-logo {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-logo img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .nav-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--tag-red-bg);
+      color: var(--tag-red-text);
+      padding: 3px 10px;
+      border-radius: 100px;
+      border: 1px solid rgba(192, 57, 43, 0.15);
     }
 
-    /* Tabel Komisi */
-    .table-wrapper {
-      overflow-x: auto;
-      margin-bottom: 1.5rem;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.08);
+    /* --- LAYOUT --- */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
     }
-    table {
+
+    /* --- PAGE HEADER --- */
+    .page-header {
+      margin-bottom: 48px;
+    }
+    .page-header .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    .page-header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+    .page-header p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    /* --- SECTION CARD --- */
+    .section-card {
+      background: var(--bg-white);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .section-header {
+      padding: 22px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .section-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .icon-blue { background: #e8f1fd; }
+    .icon-green { background: #e8f9ee; }
+    .icon-orange { background: #fff5e0; }
+    .icon-red { background: #fef0ee; }
+    .icon-purple { background: #f2eeff; }
+
+    .section-header-text h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+    .section-header-text p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .section-body {
+      padding: 24px 28px;
+    }
+
+    /* --- COMMISSION TABLE --- */
+    .comm-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 600px;
     }
-    th, td {
-      padding: 1.2rem;
-      text-align: left;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-    th {
-      background: rgba(255,255,255,0.02);
-      color: var(--text-muted);
-      font-size: 0.9rem;
+    .comm-table th {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-tertiary);
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: 0 0 12px;
+      border-bottom: 1px solid var(--border);
     }
-    .td-highlight { color: #10b981; font-weight: 800; font-size: 1.15rem; background: rgba(16, 185, 129, 0.05); }
-    
-    /* Script Box */
-    .script-box {
-      background: rgba(0,0,0,0.5);
-      border-left: 4px solid var(--brand-cyan);
-      padding: 1.5rem 1.5rem 1.5rem 2rem;
-      border-radius: 0 16px 16px 0;
-      font-family: monospace;
-      color: #cbd5e1;
-      font-size: 1.05rem;
-      line-height: 1.7;
-      margin-bottom: 2rem;
-      position: relative;
+    .comm-table td {
+      padding: 14px 0;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: middle;
     }
-    .script-title {
-      position: absolute;
-      top: -14px;
-      left: 1rem;
-      background: var(--brand-cyan);
-      color: var(--bg-dark);
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 4px 14px;
+    .comm-table tr:last-child td { border-bottom: none; }
+    .comm-table .pkg-name { font-weight: 600; color: var(--text-primary); }
+    .comm-table .price { font-weight: 500; color: var(--text-secondary); }
+    .comm-table .earn {
+      font-weight: 700;
+      color: #1a7f3c;
+      background: var(--tag-green-bg);
+      padding: 4px 12px;
       border-radius: 100px;
+      font-size: 0.9rem;
+      display: inline-block;
+    }
+    @media (max-width: 540px) {
+      .comm-table, .comm-table tbody, .comm-table tr, .comm-table td, .comm-table th {
+        display: block;
+      }
+      .comm-table thead tr { display: none; }
+      .comm-table td { padding: 6px 0; border: none; }
+      .comm-table tr {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .comm-table tr:last-child { border-bottom: none; }
     }
 
-    .tip-box {
-      background: rgba(234, 179, 8, 0.1);
-      border: 1px solid rgba(234, 179, 8, 0.3);
-      padding: 1.5rem;
-      border-radius: 16px;
-      color: var(--brand-yellow);
-      font-size: 1.05rem;
+    /* --- CALLOUT --- */
+    .callout {
+      background: #f0f7ff;
+      border: 1px solid rgba(0, 113, 227, 0.15);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .callout-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .callout-text { font-size: 0.92rem; color: #004a99; line-height: 1.6; }
+    .callout-text b { color: #003580; }
+
+    /* --- SCRIPT BLOCK --- */
+    .script-block {
+      background: #f5f5f7;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .script-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .script-label::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+    }
+    .script-text {
+      font-size: 0.93rem;
+      color: var(--text-primary);
+      line-height: 1.75;
+    }
+
+    /* --- OBJECTION LIST --- */
+    .obj-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .obj-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .obj-q {
+      background: var(--tag-red-bg);
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--tag-red-text);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .obj-q::before {
+      content: '✕';
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--accent-red);
+      color: white;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .obj-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1a7f3c;
+      padding: 10px 18px 4px;
+    }
+    .obj-a {
+      padding: 4px 18px 16px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* --- SOP LIST --- */
+    .sop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sop-item {
       display: flex;
       gap: 16px;
       align-items: flex-start;
     }
+    .sop-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e8f1fd;
+      color: var(--accent-blue);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sop-content h4 {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+    .sop-content p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
 
+    /* --- INFO ROWS --- */
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .info-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .info-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .info-item h4 {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+    .info-item p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .info-item b { color: var(--text-primary); }
+    .code-snippet {
+      margin-top: 8px;
+      background: #f5f5f7;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      border: 1px solid var(--border);
+    }
+
+    /* --- DIVIDER --- */
+    .section-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 24px 0;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.82rem;
+      color: var(--text-tertiary);
+      border-top: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
-  <div class="internal-banner">⚠️ STRICTLY CONFIDENTIAL - INTERNAL PAMVIL CREW ONLY ⚠️</div>
+
+  <div class="conf-bar">⚠ Strictly Confidential — Internal Pamvil Crew Only ⚠</div>
+
+  <nav class="nav">
+    <a href="/viralgroup/" class="nav-logo">
+      <img src="../pamulang-logo.jpg" alt="Pamulang Viral" />
+      Pamulang Viral
+    </a>
+    <span class="nav-badge">Internal Doc</span>
+  </nav>
 
   <div class="container">
-    <div class="header-section">
-      <h1>Sales Playbook & Profit Sharing</h1>
-      <p style="color: var(--text-muted); font-size: 1.15rem;">Ubah relasi kalian jadi duit! Ini panduan rahasia buat nambah penghasilan kalian cuma bermodal nawarin jasa Pamulang Viral ke UMKM / Kenalan kalian.</p>
+
+    <div class="page-header">
+      <div class="eyebrow">Dokumen Internal Rahasia</div>
+      <h1>Sales Playbook &amp;<br>Profit Sharing</h1>
+      <p>Panduan resmi untuk tim sales Pamulang Viral. Ubah relasi dan jaringan kalian jadi penghasilan tambahan — cukup bermodal hape dan skill ngobrol.</p>
     </div>
 
-    <!-- THE MONEY -->
-    <div class="card">
-      <div class="card-title">💰 1. Skema Cuan Jualan (Komisi 20%)</div>
-      <p style="margin-bottom: 1.5rem; color: var(--text-muted); font-size: 1.05rem;">
-        Sebagai tim <i>sales affiliate</i>, cuan lu dihitung <b>flat 20% bersih</b> dari setiap transaksi yang berhasil (cuma modal hape & chat). Sisa dana otomatis masuk ke kas operasional untuk biaya <i>Shooting, Editing, VO, dan Scripting</i> tim lapangan.
-      </p>
-      
-      <div class="table-wrapper">
-        <table>
+    <!-- 1. KOMISI -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon icon-green">💰</div>
+        <div class="section-header-text">
+          <h2>Skema Komisi (20% Flat)</h2>
+          <p>Berapa yang masuk ke kantong lu setiap closing</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.7;">
+          Sebagai tim <i>sales affiliate</i>, komisi lu dihitung <b style="color: var(--text-primary);">flat 20% bersih</b> dari setiap transaksi berhasil. Sisa dana masuk ke kas operasional untuk biaya Shooting, Editing, VO, dan Scripting.
+        </p>
+
+        <table class="comm-table">
           <thead>
             <tr>
               <th>Nama Paket</th>
-              <th>Harga Pas (Mati)</th>
-              <th>Komisi Jualan Lu (20%) 💸</th>
+              <th>Harga (Mati)</th>
+              <th>Komisi Lu 💸</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Paket @tangsel.viral</td>
-              <td>Rp150.000</td>
-              <td class="td-highlight">Rp30.000</td>
+              <td class="pkg-name">Paket @tangsel.viral</td>
+              <td class="price">Rp150.000</td>
+              <td><span class="earn">Rp30.000</span></td>
             </tr>
             <tr>
-              <td>Paket @pamulangviral</td>
-              <td>Rp300.000</td>
-              <td class="td-highlight">Rp60.000</td>
+              <td class="pkg-name">Paket @pamulangviral</td>
+              <td class="price">Rp300.000</td>
+              <td><span class="earn">Rp60.000</span></td>
             </tr>
             <tr>
-              <td>Paket Laris (2 Akun)</td>
-              <td>Rp400.000</td>
-              <td class="td-highlight">Rp80.000</td>
+              <td class="pkg-name">Paket Laris (2 Akun)</td>
+              <td class="price">Rp400.000</td>
+              <td><span class="earn">Rp80.000</span></td>
             </tr>
           </tbody>
         </table>
-      </div>
-      <div class="tip-box">
-        <div style="font-size: 2rem;">💡</div>
-        <div>
-          <b style="font-size: 1.1rem; display: block; margin-bottom: 6px;">Contoh Nyata:</b> 
-          Lu berhasil closing warung seblak pake "Paket Laris" (400k). Begitu deal, lu otomatis dapet komisi murni <b>Rp80.000</b> bersih tanpa pusing mikirin alat, syuting, atau editing. Tinggal rebahan di rumah, biarin tim lapangan yang kerja!
+
+        <div class="callout">
+          <div class="callout-icon">💡</div>
+          <div class="callout-text">
+            <b>Contoh Nyata:</b> Lu berhasil closing warung seblak pake "Paket Laris" (400k). Langsung dapet komisi murni <b>Rp80.000</b> — tanpa pusing alat, syuting, atau editing. Tinggal lapor, beres!
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- SALES STRATEGY -->
-    <div class="card">
-      <div class="card-title">🎯 2. Cara Jualan (Senjata Chat)</div>
-      <p style="margin-bottom: 2rem; color: var(--text-muted); font-size: 1.05rem;">Nggak usah pake taktik diskon coret-coretan abal-abal, kita nggak jualan obat. Kita mainnya elegan pake trik "Kelangkaan Slot" (Scarcity). Kopi paste aja script di bawah, luwesin dikit bahasanya!</p>
-
-      <div class="script-box">
-        <div class="script-title">Template DM Instagram (Ke UMKM Baru)</div>
-        Halo kak! 👋<br><br>
-        Jujur ngiler banget liat foto-foto makanannya, kayaknya enak pol deh kak.<br><br>
-        Kebetulan banget nih kak, di Pamulang Viral kita lagi ada slot kosong untuk tayang minggu ini, sisa 2 antrean lagi aja. Mumpung lagi rame banget warga Tangsel yang nyari tempat nongkrong atau makan baru.<br><br>
-        Kalau kakak minat, kita bisa mampir nih buat review dan promosiin biar antriannya makin panjang. Mau aku kirimin pricelist-nya kak? Rate kita terjangkau banget buat UMKM!
+    <!-- 2. SCRIPT JUALAN -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon icon-blue">🎯</div>
+        <div class="section-header-text">
+          <h2>Cara Jualan (Senjata Chat)</h2>
+          <p>Script siap pakai — kopi paste, luwesin dikit, closing!</p>
+        </div>
       </div>
+      <div class="section-body">
+        <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.7;">
+          Kita nggak pakai taktik diskon coret-coretan abal-abal. Kita mainnya elegan pakai trik <b style="color: var(--text-primary);">"Kelangkaan Slot"</b> (Scarcity). Kopi paste template di bawah, sesuaikan nama toko dan orangnya.
+        </p>
 
-      <div class="script-box">
-        <div class="script-title">Template WhatsApp (Ke Temen/Kenalan)</div>
-        Halo bro/sis, usaha lu makin mantap aja nih! Keliatan rame terus.<br><br>
-        Eh, mumpung lu lagi kenceng jualan, mau sekalian gue bantu nge-boost promosi ga biar makin dikenal se-Tangsel? Kebetulan di Pamulang Viral lagi ada sisa slot tayang buat minggu ini nih, sisa 2 antrean doang.<br><br>
-        Lu ambil "Paket Laris" aja bro, itu paket paling *worth it*, tayang di 3 akun viral sekaligus, ntar gue sendiri yang turun ngeliput dan ngedit biar hasilnya bener-bener cakep dan sesuai *vibe* tempat lu.<br><br>
-        Mau gue *lock* jadwalnya buat minggu depan?
-      </div>
+        <div class="script-block">
+          <div class="script-label">Template DM Instagram — Ke UMKM Baru</div>
+          <div class="script-text">
+            Halo kak! 👋<br><br>
+            Jujur ngiler banget liat foto-foto makanannya, kayaknya enak pol deh kak.<br><br>
+            Kebetulan banget nih kak, di Pamulang Viral kita lagi ada slot kosong untuk tayang minggu ini, sisa 2 antrean lagi aja. Mumpung lagi rame banget warga Tangsel yang nyari tempat nongkrong atau makan baru.<br><br>
+            Kalau kakak minat, kita bisa mampir buat review dan promosiin biar antriannya makin panjang. Mau aku kirimin pricelist-nya kak? Rate kita terjangkau banget buat UMKM!
+          </div>
+        </div>
 
-      <div class="script-box">
-        <div class="script-title">Strategi Offline (Jurus Nyamar Jadi Pembeli)</div>
-        Cara paling jitu di lapangan: Beli makanan atau minuman di warung target dulu. Begitu beres bayar dan ngobrol santai sama bosnya, baru lu keluarin jurus ini:<br><br>
-        "Bang, jujur kopinya enak banget nih, sayang banget kalau yang tau cuma orang sini doang. Kebetulan gw dari tim Pamulang Viral, mau dibantu ramein se-Tangsel ga bang? Kebetulan minggu ini sisa satu slot kosong nih."
+        <div class="script-block">
+          <div class="script-label">Template WhatsApp — Ke Teman / Kenalan</div>
+          <div class="script-text">
+            Halo bro/sis, usaha lu makin mantap aja nih! Keliatan rame terus.<br><br>
+            Eh, mumpung lu lagi kenceng jualan, mau sekalian gue bantu nge-boost promosi ga biar makin dikenal se-Tangsel? Kebetulan di Pamulang Viral lagi ada sisa slot tayang buat minggu ini, sisa 2 antrean doang.<br><br>
+            Lu ambil "Paket Laris" aja bro, itu paket paling worth it, tayang di 3 akun viral sekaligus. Mau gue lock jadwalnya buat minggu depan?
+          </div>
+        </div>
+
+        <div class="script-block">
+          <div class="script-label">Strategi Offline — Jurus Nyamar Jadi Pembeli</div>
+          <div class="script-text">
+            Cara paling jitu di lapangan: Beli makanan atau minuman di warung target dulu. Begitu beres bayar dan ngobrol santai sama bosnya, baru keluarin jurus ini:<br><br>
+            <b>"Bang, jujur kopinya enak banget nih, sayang banget kalau yang tau cuma orang sini doang. Kebetulan gw dari tim Pamulang Viral, mau dibantu ramein se-Tangsel ga bang? Kebetulan minggu ini sisa satu slot kosong nih."</b>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- HANDLING OBJECTIONS -->
-    <div class="card">
-      <div class="card-title">🛡️ 3. Cara Jawab Klien Kalau Nolak (Handling Objections)</div>
-      <p style="margin-bottom: 1.5rem; color: var(--text-muted); font-size: 1.05rem;">Ditolak itu makanan sehari-hari. Gini cara mainin logikanya biar klien sadar kalau ngiklan di kita itu murah dan jadi sebuah keharusan!</p>
-      
-      <ul style="list-style: none; display: flex; flex-direction: column; gap: 1.5rem;">
-        <li style="background: var(--bg-dark); padding: 2rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
-          <div style="color: #fca5a5; font-size: 1.1rem; font-weight: 800; margin-bottom: 12px;">Klien Nolak: "Wah, mahal banget kak harganya."</div>
-          <div style="color: #34d399; font-size: 1.05rem; font-weight: 800; margin-bottom: 8px;">Balasan Lu (Logika Modal Balik):</div>
-          <div style="color: var(--text-main); font-size: 1.05rem; line-height: 1.6;">"Sebenarnya murah kak. Rp400 ribu itu kan ibarat seharga modal 15 porsi makanan kakak aja. Kalau dari video kita yang nonton puluhan ribu orang, dan ada 20 orang aja yang mampir beli setelah nonton, hari itu juga kakak udah langsung balik modal, sisanya tinggal untung berkali-kali lipat kak."</div>
-        </li>
-        <li style="background: var(--bg-dark); padding: 2rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
-          <div style="color: #fca5a5; font-size: 1.1rem; font-weight: 800; margin-bottom: 12px;">Klien Nolak: "Nanti aja deh kak, nunggu tempatnya ramean dikit."</div>
-          <div style="color: #34d399; font-size: 1.05rem; font-weight: 800; margin-bottom: 8px;">Balasan Lu (Logika Jemput Bola):</div>
-          <div style="color: var(--text-main); font-size: 1.05rem; line-height: 1.6;">"Nah justru itu kak, jangan nunggu pembeli dateng sendiri, kita yang harus jemput bola! Apalagi sekarang saingan di luar banyak banget. Kalau kita keduluan viralin tetangga kakak, nanti pelanggan pada lari ke sana. Mending kita genjot promonya sekarang kak selagi slotnya masih ada."</div>
-        </li>
-        <li style="background: var(--bg-dark); padding: 2rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
-          <div style="color: #fca5a5; font-size: 1.1rem; font-weight: 800; margin-bottom: 12px;">Klien Trauma: "Pernah bayar akun info lain tapi sepi dan boncos kak."</div>
-          <div style="color: #34d399; font-size: 1.05rem; font-weight: 800; margin-bottom: 8px;">Balasan Lu (Logika Kualitas Audiens):</div>
-          <div style="color: var(--text-main); font-size: 1.05rem; line-height: 1.6;">"Paham banget kak. Tapi di Pamulang Viral, *followers* kita itu murni warga Tangsel yang doyan jajan, bukan bot atau *followers* dari luar pulau. Plus, tim kita bakal bantu arahin *angle* videonya fokus ke menu andalan kakak biar bener-bener bikin ngiler yang nonton."</div>
-        </li>
-        <li style="background: var(--bg-dark); padding: 2rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
-          <div style="color: #fca5a5; font-size: 1.1rem; font-weight: 800; margin-bottom: 12px;">Klien Minta Barter: "Bisa barter makan aja gak kak? Gratisin dong."</div>
-          <div style="color: #34d399; font-size: 1.05rem; font-weight: 800; margin-bottom: 8px;">Balasan Lu (Tolak Halus & Jual Mahal):</div>
-          <div style="color: var(--text-main); font-size: 1.05rem; line-height: 1.6;">"Wah maaf banget kak, kebetulan jadwal tim liputan kita lagi padat banget untuk antrean *paid promo*. Nggak apa-apa kok kalau belum ada budget bulan ini, kabarin aja nanti ya kak kalau budget promosinya udah siap."</div>
-        </li>
-      </ul>
+    <!-- 3. HANDLING OBJECTIONS -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon icon-orange">🛡️</div>
+        <div class="section-header-text">
+          <h2>Handling Objections</h2>
+          <p>Cara jawab klien kalau nolak atau keberatan</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.7;">
+          Ditolak itu makanan sehari-hari. Ini cara mainin logikanya biar klien sadar kalau ngiklan di kita itu murah dan sebuah keharusan.
+        </p>
+        <div class="obj-list">
+          <div class="obj-item">
+            <div class="obj-q">"Wah, mahal banget kak harganya."</div>
+            <div class="obj-label">→ Logika Modal Balik</div>
+            <div class="obj-a">
+              "Sebenarnya murah kak. Rp400 ribu itu ibarat modal 15 porsi makanan kakak aja. Kalau dari video kita yang nonton puluhan ribu, dan ada 20 orang aja yang mampir beli — hari itu juga kakak langsung balik modal, sisanya tinggal untung berkali-kali lipat kak."
+            </div>
+          </div>
+          <div class="obj-item">
+            <div class="obj-q">"Nanti aja deh kak, nunggu tempatnya ramean dikit."</div>
+            <div class="obj-label">→ Logika Jemput Bola</div>
+            <div class="obj-a">
+              "Nah justru itu kak, jangan nunggu pembeli dateng sendiri, kita yang harus jemput bola! Kalau kita keduluan viralin tetangga kakak, nanti pelanggan pada lari ke sana. Mending kita genjot promonya sekarang selagi slotnya masih ada."
+            </div>
+          </div>
+          <div class="obj-item">
+            <div class="obj-q">"Pernah bayar akun info lain tapi sepi dan boncos kak."</div>
+            <div class="obj-label">→ Logika Kualitas Audiens</div>
+            <div class="obj-a">
+              "Paham banget kak. Tapi di Pamulang Viral, followers kita itu murni warga Tangsel yang doyan jajan — bukan bot atau followers dari luar pulau. Plus, tim kita bantu arahin angle video biar fokus ke menu andalan yang benar-benar bikin ngiler yang nonton."
+            </div>
+          </div>
+          <div class="obj-item">
+            <div class="obj-q">"Bisa barter makan aja gak kak? Gratisin dong."</div>
+            <div class="obj-label">→ Tolak Halus & Jual Mahal</div>
+            <div class="obj-a">
+              "Wah maaf banget kak, kebetulan jadwal tim liputan lagi padat banget untuk antrean paid promo. Nggak apa-apa kalau belum ada budget bulan ini, kabarin aja nanti ya kak kalau budget promosinya udah siap."
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- SOP EKSKEUSI -->
-    <div class="card">
-      <div class="card-title">📝 4. SOP & Aturan Main (Strict Rules)</div>
-      <p style="margin-bottom: 1.5rem; color: var(--text-muted); font-size: 1.05rem;">Tiga aturan utama yang harus ditaati dengan tegas.</p>
-
-      <ol style="margin-left: 1.5rem; color: var(--text-main); display: flex; flex-direction: column; gap: 1.5rem; font-size: 1.05rem;">
-        <li><b style="color: var(--brand-cyan); display: block; margin-bottom: 4px;">Aturan 1: Harga Adalah Absolut.</b> Dilarang menaikkan harga atau memberikan diskon dari komisi sendiri. Jaga nama baik Pamulang Viral.</li>
-        <li><b style="color: var(--brand-cyan); display: block; margin-bottom: 4px;">Aturan 2: No Overpromise.</b> Jangan pernah janjikan "Pasti FYP" atau "Pasti laku keras". Janjikan eksposur warga lokal yang tertarget.</li>
-        <li><b style="color: var(--brand-cyan); display: block; margin-bottom: 4px;">Aturan 3: Alur Booking.</b> Klien wajib DP atau Lunas ke rekening admin, baru jadwal tayang dan liputan bisa dikunci.</li>
-      </ol>
+    <!-- 4. SOP -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon icon-red">📋</div>
+        <div class="section-header-text">
+          <h2>SOP &amp; Aturan Main</h2>
+          <p>Tiga aturan utama yang harus ditaati</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="sop-list">
+          <div class="sop-item">
+            <div class="sop-num">1</div>
+            <div class="sop-content">
+              <h4>Harga Adalah Absolut</h4>
+              <p>Dilarang menaikkan harga atau memberikan diskon dari komisi sendiri. Jaga nama baik Pamulang Viral.</p>
+            </div>
+          </div>
+          <div class="section-divider" style="margin: 0;"></div>
+          <div class="sop-item">
+            <div class="sop-num">2</div>
+            <div class="sop-content">
+              <h4>No Overpromise</h4>
+              <p>Jangan pernah janjikan "Pasti FYP" atau "Pasti laku keras". Janjikan eksposur warga lokal yang tertarget dan nyata.</p>
+            </div>
+          </div>
+          <div class="section-divider" style="margin: 0;"></div>
+          <div class="sop-item">
+            <div class="sop-num">3</div>
+            <div class="sop-content">
+              <h4>Alur Booking</h4>
+              <p>Klien wajib DP atau Lunas ke rekening admin terlebih dahulu. Baru setelah itu jadwal tayang dan liputan bisa dikunci.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- CARA KLAIM KOMISI & SENJATA BUKTI -->
-    <div class="card">
-      <div class="card-title">🚀 5. Senjata Bukti & Cara Klaim Komisi</div>
-      <p style="margin-bottom: 1.5rem; color: var(--text-muted); font-size: 1.05rem;">Biar lu makin gampang jualan dan duit komisi lu cair dengan aman!</p>
-
-      <ul style="list-style: none; display: flex; flex-direction: column; gap: 1.5rem;">
-        <li style="background: rgba(16, 185, 129, 0.05); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.2);">
-          <div style="color: #10b981; font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;">💼 Portfolio Kemenangan (Senjata Bukti)</div>
-          <div style="color: var(--text-main); font-size: 1.05rem; line-height: 1.6;">Kalau klien minta bukti atau ragu, kasih tunjuk *highlight* atau video Reels kita yang *views*-nya gila-gilaan tembus ratusan ribu. Tunjukkin bukti nyata kalau kita udah sukses ngeramein banyak warung di Tangsel. Kasih liat antriannya!</div>
-        </li>
-        <li style="background: rgba(6, 182, 212, 0.05); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(6, 182, 212, 0.2);">
-          <div style="color: #06b6d4; font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;">💸 Cara Klaim Komisi Lu</div>
-          <div style="color: var(--text-main); font-size: 1.05rem; line-height: 1.6;">Begitu klien lu transfer DP atau Lunas ke rekening admin, <b>lu wajib langsung lapor via grup WA internal.</b><br>Format: <b>"DONE CLOSING - NAMA TOKO - PAKET LARIS"</b>.<br>Komisi lu sebesar 20% akan langsung cair ke rekening lu di hari yang sama! Uang cepat, kerja cerdas!</div>
-        </li>
-      </ul>
+    <!-- 5. KLAIM KOMISI -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon icon-purple">🚀</div>
+        <div class="section-header-text">
+          <h2>Senjata Bukti &amp; Cara Klaim Komisi</h2>
+          <p>Biar jualan makin mulus dan duit cair aman</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="info-row">
+          <div class="info-item">
+            <div class="info-dot" style="background: #edf9f1;">💼</div>
+            <div>
+              <h4>Portfolio Kemenangan (Senjata Bukti)</h4>
+              <p>Kalau klien minta bukti atau ragu, tunjukkan highlight atau Reels kita yang views-nya gila-gilaan tembus ratusan ribu. Tunjukkan bukti nyata kita udah sukses ngeramein banyak warung di Tangsel. Kasih lihat antriannya!</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-dot" style="background: #e8f1fd;">💸</div>
+            <div>
+              <h4>Cara Klaim Komisi</h4>
+              <p>Begitu klien transfer DP atau Lunas ke rekening admin, <b>wajib langsung lapor via grup WA internal</b> dengan format:</p>
+              <div class="code-snippet">DONE CLOSING — NAMA TOKO — PAKET LARIS</div>
+              <p style="margin-top: 10px;">Komisi 20% akan langsung cair ke rekening lu di hari yang sama. Uang cepat, kerja cerdas!</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
   </div>
+
+  <footer>
+    <p>© 2026 Pamulang Viral — C8tive Studio &nbsp;·&nbsp; Dokumen Rahasia Internal, Dilarang Disebarkan</p>
+  </footer>
+
 </body>
 </html>

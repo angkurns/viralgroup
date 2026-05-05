@@ -198,6 +198,28 @@
     .addon-desc { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; }
     .addon-price { font-weight: 900; font-size: 1.2rem; font-family: 'Space Grotesk', sans-serif; white-space: nowrap; }
 
+    @media (max-width: 640px) {
+      .addons-wrapper table, 
+      .addons-wrapper tbody, 
+      .addons-wrapper tr, 
+      .addons-wrapper td {
+        display: block;
+        width: 100%;
+      }
+      .addons-wrapper tr {
+        padding: 1rem 0;
+      }
+      .addons-wrapper td {
+        border: none;
+        padding: 0.5rem 1.5rem;
+      }
+      .addon-price {
+        padding-top: 0;
+        font-size: 1.1rem;
+        color: var(--brand-gold);
+      }
+    }
+
     /* --- B2B INVOICE INFO --- */
     .b2b-info {
       background: rgba(251, 191, 36, 0.05);
@@ -264,7 +286,7 @@
     </div>
 
     <!-- 1. STANDAR PRODUKSI KELAS ATAS -->
-    <h2 class="grid-title" style="text-align: center; border: none; margin-bottom: 2rem;">Bagian Pertama: Standar Produksi Kelas Atas</h2>
+    <h2 class="grid-title" style="text-align: center; border: none; margin-bottom: 2rem;">Standar Produksi Kelas Atas</h2>
     <div class="gear-grid">
       <div class="gear-card">
         <div class="gear-icon">📷</div>
@@ -289,7 +311,7 @@
     </div>
 
     <!-- 2. PILIHAN PAKET -->
-    <h2 class="grid-title">Bagian Kedua: Pilihan Paket Corporate</h2>
+    <h2 class="grid-title">Pilihan Paket Corporate</h2>
     <div class="pkg-grid">
       
       <!-- Paket 1 -->
@@ -343,7 +365,7 @@
     </div>
 
     <!-- 3. ADD ONS -->
-    <h2 class="grid-title">Bagian Ketiga: Add-ons dan Kebutuhan Ekstra</h2>
+    <h2 class="grid-title">Add-ons dan Kebutuhan Ekstra</h2>
     <div class="addons-wrapper">
       <table>
         <tbody>
@@ -373,14 +395,14 @@
     </div>
 
     <!-- 4. B2B INVOICE INFO -->
-    <h2 class="grid-title">Bagian Keempat: Administrasi B2B</h2>
+    <h2 class="grid-title">Administrasi B2B</h2>
     <div class="b2b-info">
       <h3>Invoice & Pajak</h3>
       <p>Harga yang tertera di seluruh paket layanan kami adalah <b>Harga Net</b>. Pamulang Viral dan C8tive Studio akan menerbitkan <b>Invoice Resmi</b> untuk mempermudah administrasi Anda. Segala bentuk potongan pajak perusahaan menjadi tanggungan klien sepenuhnya di luar harga kesepakatan.</p>
     </div>
 
     <!-- 5. FAQ -->
-    <h2 class="grid-title">Bagian Kelima: Pertanyaan Sering Ditanya (Q&A)</h2>
+    <h2 class="grid-title">Pertanyaan Sering Ditanya (Q&A)</h2>
     <div class="faq-grid">
       <div class="faq-item">
         <div class="faq-q">Q: Apa yang dimaksud dengan maksimal 2x revisi minor?</div>

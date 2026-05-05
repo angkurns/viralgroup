@@ -113,88 +113,66 @@
       .cards-side { padding: 4rem 6rem; gap: 2rem; }
     }
 
-    .gateway-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 24px;
-      padding: 3rem 2.5rem;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
+    .sleek-card {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-    
-    .card-umkm:hover {
-      border-color: rgba(6, 182, 212, 0.4);
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px rgba(6, 182, 212, 0.1);
-    }
-    
-    .card-corp:hover {
-      border-color: rgba(251, 191, 36, 0.4);
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px rgba(251, 191, 36, 0.1);
-    }
-
-    .card-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
-      font-weight: 800;
-      margin-bottom: 1rem;
-    }
-    .card-umkm .card-title {
-      background: var(--grad-cyan-pink);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .card-corp .card-title {
-      background: var(--grad-gold);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    
-    .card-desc {
-      color: var(--text-muted);
-      font-size: 1.15rem;
-      margin-bottom: 2.5rem;
-      line-height: 1.6;
-    }
-
-    .btn {
-      display: inline-flex;
-      justify-content: center;
       align-items: center;
-      padding: 14px 24px;
-      border-radius: 100px;
-      font-weight: 800;
+      gap: 1.5rem;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 1.5rem;
       text-decoration: none;
-      font-size: 1rem;
-      transition: all 0.3s;
-      width: 100%;
-    }
-    @media (min-width: 992px) {
-      .btn { padding: 16px 32px; font-size: 1.1rem; width: auto; }
-    }
-    .btn-umkm {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
       color: var(--text-main);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .btn-umkm:hover {
-      background: var(--grad-cyan-pink);
-      border-color: transparent;
-      color: white;
+    
+    .umkm-card:hover {
+      background: rgba(6, 182, 212, 0.03);
+      border-color: rgba(6, 182, 212, 0.25);
+      transform: translateY(-3px);
     }
-    .btn-corp {
-      background: rgba(251, 191, 36, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      color: var(--brand-gold);
+    .umkm-card:hover .sc-icon { color: var(--brand-cyan); background: rgba(6, 182, 212, 0.1); }
+    .umkm-card:hover .sc-arrow { transform: translateX(5px); color: var(--brand-cyan); }
+    
+    .corp-card:hover {
+      background: rgba(251, 191, 36, 0.03);
+      border-color: rgba(251, 191, 36, 0.25);
+      transform: translateY(-3px);
     }
-    .btn-corp:hover {
-      background: var(--grad-gold);
-      color: #000;
+    .corp-card:hover .sc-icon { color: var(--brand-gold); background: rgba(251, 191, 36, 0.1); }
+    .corp-card:hover .sc-arrow { transform: translateX(5px); color: var(--brand-gold); }
+
+    .sc-icon {
+      flex-shrink: 0;
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      transition: all 0.3s;
+    }
+    
+    .sc-content { flex: 1; }
+    
+    .sc-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px;
+    }
+    
+    .sc-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    
+    .sc-arrow {
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      transition: all 0.3s;
+      margin-left: 1rem;
     }
 
     /* Network Directory Chips */
@@ -202,10 +180,15 @@
       margin-top: 4rem;
       padding-top: 2rem;
       border-top: 1px solid rgba(255,255,255,0.05);
-      display: none; /* Hide on mobile to prioritize cards */
+      display: none; /* Hide original on mobile */
+    }
+    .mobile-network-section {
+      padding: 0 1.5rem 4rem;
+      display: block; /* Show on mobile below cards */
     }
     @media (min-width: 992px) {
       .network-section { display: block; }
+      .mobile-network-section { display: none; }
     }
     .network-title {
       font-size: 0.85rem;
@@ -259,13 +242,18 @@
     
     <!-- LEFT SIDE: HERO -->
     <div class="hero-side">
+      <img src="pamulang-logo.jpg" alt="Pamulang Viral" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 1.5rem; object-fit: cover; border: 2px solid rgba(255,255,255,0.1);" />
       <div class="hero-brand">C8TIVE STUDIO x PAMVIL</div>
       
       <!-- Headline: Maksimal 5 kata -->
       <h1 class="hero-title">Pusat Visual Utama Tangerang Selatan.</h1>
       
       <!-- Sub-headline: Maksimal 2 kalimat -->
-      <p class="hero-desc">Kami membantu bisnis Anda tumbuh melalui produksi visual yang jernih dan distribusi massa yang terukur. Percayakan promosi Anda kepada ahlinya untuk jangkauan yang nyata.</p>
+      <p class="hero-desc" style="line-height: 1.8;">
+        <b style="color: var(--brand-cyan);">300+</b> UMKM Terbantu<br>
+        <b style="color: var(--brand-cyan);">500+</b> Video Diproduksi<br>
+        <b style="color: var(--brand-cyan);">5.000.000+</b> Penonton (dan terus bertambah).
+      </p>
       
       <!-- JARINGAN KAMI (Bottom of the left side) -->
       <div class="network-section">
@@ -295,20 +283,54 @@
     <!-- RIGHT SIDE: GATEWAY CARDS -->
     <div class="cards-side">
       
-      <!-- Kartu UMKM -->
-      <div class="gateway-card card-umkm">
-        <h2 class="card-title">Pamulang Viral (Solusi UMKM)</h2>
-        <p class="card-desc">Publikasi cepat dengan harga bersahabat untuk jangkauan warga lokal yang nyata dan terbukti.</p>
-        <a href="ratecard.html" class="btn btn-umkm">Lihat Paket UMKM →</a>
-      </div>
+      <!-- Sleek Card UMKM -->
+      <a href="ratecard.html" class="sleek-card umkm-card">
+        <div class="sc-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </div>
+        <div class="sc-content">
+          <h3 class="sc-title">Pamulang Viral <span style="font-size: 0.9rem; font-weight: 400; opacity: 0.8; color: var(--brand-cyan);">(Solusi UMKM)</span></h3>
+          <p class="sc-desc">Publikasi cepat untuk jangkauan warga lokal.</p>
+        </div>
+        <div class="sc-arrow">→</div>
+      </a>
 
-      <!-- Kartu Corporate -->
-      <div class="gateway-card card-corp">
-        <h2 class="card-title">C8tive Studio (Corporate Solutions)</h2>
-        <p class="card-desc">Produksi video sinematik dan perekaman drone kelas atas dengan standar publikasi tingkat nasional untuk BUMN dan Brand Besar.</p>
-        <a href="corporate.html" class="btn btn-corp">Lihat Paket Corporate →</a>
-      </div>
+      <!-- Sleek Card Corporate -->
+      <a href="corporate.html" class="sleek-card corp-card">
+        <div class="sc-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+        </div>
+        <div class="sc-content">
+          <h3 class="sc-title">C8tive Studio <span style="font-size: 0.9rem; font-weight: 400; opacity: 0.8; color: var(--brand-gold);">(Corporate Solutions)</span></h3>
+          <p class="sc-desc">Standar publikasi sinematik nasional untuk BUMN.</p>
+        </div>
+        <div class="sc-arrow">→</div>
+      </a>
 
+    </div>
+    
+    <!-- Mobile Network Chips (Hidden on Desktop) -->
+    <div class="mobile-network-section">
+      <div class="network-title">Jaringan Regional</div>
+      <div class="network-chips">
+        <a href="https://instagram.com/pamulangviral" target="_blank" class="chip">@pamulangviral</a>
+        <a href="https://instagram.com/tangsel.viral" target="_blank" class="chip">@tangsel.viral</a>
+        <a href="https://instagram.com/bintaroviral" target="_blank" class="chip">@bintaroviral</a>
+        <a href="https://instagram.com/sawanganviral" target="_blank" class="chip">@sawanganviral</a>
+        <a href="https://instagram.com/bsdserpongviral" target="_blank" class="chip">@bsdserpongviral</a>
+        <a href="https://instagram.com/cileungsi.viral" target="_blank" class="chip">@cileungsi.viral</a>
+        <a href="https://instagram.com/jakartaselatanviral" target="_blank" class="chip">@jakartaselatanviral</a>
+        <a href="https://instagram.com/jakbar.viral" target="_blank" class="chip">@jakbar.viral</a>
+        <a href="https://instagram.com/jaktimviral" target="_blank" class="chip">@jaktimviral</a>
+        <a href="https://instagram.com/jakpusviral" target="_blank" class="chip">@jakpusviral</a>
+        <a href="https://instagram.com/jakut.viral" target="_blank" class="chip">@jakut.viral</a>
+      </div>
+      
+      <div class="network-title" style="margin-top: 1.5rem; color: #10b981;">Area Sentul & Bogor 🌲</div>
+      <div class="network-chips">
+        <a href="https://instagram.com/sentulbogor.id" target="_blank" class="chip chip-green">@sentulbogor.id</a>
+        <a href="https://instagram.com/staycation.io" target="_blank" class="chip chip-green">@staycation.io</a>
+      </div>
     </div>
     
   </div>
