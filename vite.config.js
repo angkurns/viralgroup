@@ -20,10 +20,10 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         viralgroup: resolve(__dirname, 'viralgroup/index.html'),
-        ratecard: resolve(__dirname, 'viralgroup/ratecard.html'),
-        corporate: resolve(__dirname, 'viralgroup/corporate.html'),
-        website: resolve(__dirname, 'viralgroup/website.html'),
-        private26: resolve(__dirname, 'viralgroup/private26.html'),
+        ratecard: resolve(__dirname, 'viralgroup/ratecard/index.html'),
+        corporate: resolve(__dirname, 'viralgroup/corporate/index.html'),
+        website: resolve(__dirname, 'viralgroup/website/index.html'),
+        private26: resolve(__dirname, 'viralgroup/private26/index.html'),
         notfound: resolve(__dirname, '404.html')
       }
     }
