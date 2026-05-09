@@ -365,14 +365,29 @@
     .addon-desc { font-size: 0.9rem; color: var(--text-muted); font-weight: 400; line-height: 1.4; }
     
     @media (max-width: 640px) {
-      .addon-table, .addon-table tbody, .addon-table tr, .addon-table th, .addon-table td {
+      .addon-table, .addon-table tbody, .addon-table th {
         display: block; width: 100%;
       }
-      .addon-table tr { border-bottom: 2px solid rgba(255,255,255,0.1); padding: 1.2rem 0; }
+      .addon-table tr { 
+        display: flex; flex-wrap: wrap; 
+        border-bottom: 2px solid rgba(255,255,255,0.1); 
+        padding: 1.2rem 0; 
+      }
       .addon-table th { display: none; }
       .addon-table td { border: none; padding: 0.5rem 1.2rem; }
-      .addon-table td:nth-child(2)::before { content: 'Harga (Jalur Paket): '; font-size: 0.85rem; color: var(--brand-yellow); display: block; margin-bottom: 2px;}
-      .addon-table td:nth-child(3)::before { content: 'Harga (Barter/Non Paket): '; font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 2px;}
+      .addon-table td:nth-child(1) { width: 100%; }
+      .addon-table td:nth-child(2), .addon-table td:nth-child(3) { 
+        width: 50%; 
+        padding-top: 0.8rem; 
+      }
+      .addon-table td:nth-child(2)::before { 
+        content: 'Harga (Jalur Paket)'; 
+        font-size: 0.8rem; color: var(--brand-yellow); display: block; margin-bottom: 4px; line-height: 1.2;
+      }
+      .addon-table td:nth-child(3)::before { 
+        content: 'Harga (Barter/Non Paket)'; 
+        font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px; line-height: 1.2;
+      }
     }
 
     /* --- CTA BUTTONS --- */
@@ -502,14 +517,14 @@
         <p class="pkg-desc">Dibuatkan <b style="color: var(--brand-cyan);">3 versi video berbeda</b> untuk tiap akun tayang!</p>
         <div class="pkg-price">
           <div class="price-old" style="font-size: 1.1rem;">Rp699.000</div>
-          <div class="price-new" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;">Rp400k <span style="font-size: 0.9rem; color: #10b981; background: rgba(16, 185, 129, 0.15); padding: 4px 12px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.3); white-space: nowrap;">Hemat 300Rb!</span></div>
+          <div class="price-new" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;">Rp450k <span style="font-size: 0.9rem; color: #10b981; background: rgba(16, 185, 129, 0.15); padding: 4px 12px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.3); white-space: nowrap;">Hemat 249Rb!</span></div>
         </div>
         <ul class="features-list" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 0.5rem;">
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Tayang @pamulangviral</li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Tayang @tangsel.viral</li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <b style="color: var(--brand-cyan);">Bonus 1 Akun Lainnya</b></li>
         </ul>
-        <button class="btn btn-gradient" onclick="book('Paket Laris (Rp400k)')" style="max-width: 340px; font-size: 1.05rem; padding: 16px;">Amankan Slot Laris</button>
+        <button class="btn btn-gradient" onclick="book('Paket Laris (Rp450k)')" style="max-width: 340px; font-size: 1.05rem; padding: 16px;">Amankan Slot Laris</button>
       </div>
 
       <div style="text-align: center; margin-bottom: 2rem;">
@@ -598,6 +613,22 @@
           </tr>
           <tr>
             <td>
+              <span class="addon-name">Percepat Hari Tayang</span>
+              <span class="addon-desc">Proses editing lebih cepat menjadi H-1 atau Hari H.</span>
+            </td>
+            <td class="col-paket">Rp50.000</td>
+            <td class="col-non">Rp100.000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="addon-name">Request Jadwal Tayang</span>
+              <span class="addon-desc">Pilih sendiri jam tayang sesuai keinginan anda.</span>
+            </td>
+            <td class="col-paket">Rp50.000</td>
+            <td class="col-non">Rp100.000</td>
+          </tr>
+          <tr>
+            <td>
               <span class="addon-name">Story Post (24 Jam)</span>
               <span class="addon-desc">Promosi via Instastory Pamulang & Tangsel Viral.</span>
             </td>
@@ -609,7 +640,7 @@
               <span class="addon-name">Mentahan Video Raw</span>
               <span class="addon-desc">Dikirim via link cloud drive. (Tanpa editing)</span>
             </td>
-            <td class="col-paket">Rp100.000</td>
+            <td class="col-paket">Rp50.000</td>
             <td class="col-non">Rp100.000</td>
           </tr>
           <tr>
@@ -618,7 +649,7 @@
               <span class="addon-desc">Video hasil edit (Tanpa Text, VO, dan Music).</span>
             </td>
             <td class="col-paket">Rp50.000</td>
-            <td class="col-non">Rp50.000</td>
+            <td class="col-non">Rp100.000</td>
           </tr>
           <tr>
             <td>
@@ -626,7 +657,7 @@
               <span class="addon-desc">Revisi minor (Typo/Caption) GRATIS. Revisi video berbayar.</span>
             </td>
             <td class="col-paket">Rp50.000 <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/ 5 detik</span></td>
-            <td class="col-non">Rp50.000 <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/ 5 detik</span></td>
+            <td class="col-non">Rp100.000 <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/ 5 detik</span></td>
           </tr>
           <tr>
             <td>
@@ -640,8 +671,30 @@
       </table>
     </div>
 
+    <!-- NOTE: PERBEDAAN BENEFIT UMKM & CORPORATE -->
+    <h2 class="grid-title">3. Benefit Layanan (UMKM vs Corporate)</h2>
+    <div class="testi-grid" style="margin-bottom: 4rem;">
+      <div class="testi-card" style="border-color: rgba(6, 182, 212, 0.3); background: linear-gradient(135deg, rgba(6, 182, 212, 0.05), rgba(24, 24, 27, 0.8));">
+        <div style="color: var(--brand-cyan); font-weight: 800; font-size: 1.25rem; margin-bottom: 1rem; font-family: 'Space Grotesk', sans-serif;">📝 Jalur UMKM (Sesuai Ratecard)</div>
+        <ul class="features-list" style="margin-bottom: 0;">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Terima jadi, semua konten diserahkan ke tim.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Brief hanya untuk panduan ide konten.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Free revisi minor 1x setelah tayang.</li>
+        </ul>
+      </div>
+      <div class="testi-card" style="border-color: rgba(251, 191, 36, 0.3); background: linear-gradient(135deg, rgba(251, 191, 36, 0.05), rgba(24, 24, 27, 0.8));">
+        <div style="color: var(--brand-yellow); font-weight: 800; font-size: 1.25rem; margin-bottom: 1rem; font-family: 'Space Grotesk', sans-serif;">💼 Jalur Corporate / Brand</div>
+        <ul class="features-list" style="margin-bottom: 0;">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Ada preview sebelum tayang & menerima brief.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Revisi mayor 2x, minor 3x, dan 1x setelah tayang.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Bebas pilih jadwal & proses didahulukan.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Free pinpost 3 hari & story di beberapa akun lain.</li>
+        </ul>
+      </div>
+    </div>
+
     <!-- TESTIMONIALS -->
-    <h2 class="grid-title">3. Apa Kata Mereka?</h2>
+    <h2 class="grid-title">4. Apa Kata Mereka?</h2>
     <div class="testi-grid" style="margin-bottom: 1.5rem;">
       <div class="testi-card">
         <p class="testi-text">"Gila min, semenjak video tayang di Pamulang Viral, warung saya antri terus dari buka sampe tutup! Terpaksa nambah stok ayam 2x lipat."</p>
@@ -660,7 +713,7 @@
     </div>
 
     <!-- FAQ -->
-    <h2 class="grid-title">4. Pertanyaan Sering Ditanya (FAQ)</h2>
+    <h2 class="grid-title">5. Pertanyaan Sering Ditanya (FAQ)</h2>
     <div class="faq-list">
       <div class="faq-item">
         <div class="faq-q">Bayarnya kapan min?</div>
