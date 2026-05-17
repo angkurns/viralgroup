@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="format-detection" content="telephone=no" />
   <title>Ratecard & Media Kit | Pamulang Viral</title>
 
   <link rel="icon" type="image/png" href="../pamulang-logo.jpg" />
@@ -780,7 +781,7 @@
     /* FLOATING WA BANNER */
     .fw-banner {
       position: fixed;
-      bottom: 24px;
+      bottom: max(8px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       background: #1f2228;
@@ -820,9 +821,14 @@
       font-size: 0.95rem;
     }
     .fw-subtitle {
-      color: #9ca3af;
+      color: #e5e7eb;
       font-size: 0.75rem;
       margin-top: 2px;
+    }
+    .fw-subtitle a {
+      color: inherit !important;
+      text-decoration: none !important;
+      pointer-events: none;
     }
     .fw-btn {
       background: #10b981;
@@ -1419,7 +1425,7 @@
     <div class="fw-left">
       <img src="../pamulang-logo.jpg" alt="Pamulangviral" class="fw-logo">
       <div class="fw-text">
-        <div class="fw-title">MinPri - Pamulangviral</div>
+        <div class="fw-title">MinPri</div>
         <div class="fw-subtitle">0896-0417-1004</div>
       </div>
     </div>
