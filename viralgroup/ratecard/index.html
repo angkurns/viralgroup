@@ -1,19 +1,28 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Ratecard & Media Kit | Pamulang Viral</title>
-  
+
   <link rel="icon" type="image/png" href="../pamulang-logo.jpg" />
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet" />
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Grotesk:wght@400;700&display=swap"
+    rel="stylesheet" />
+
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     :root {
       --bg-dark: #09090b;
       --bg-card: #18181b;
@@ -46,12 +55,15 @@
       filter: blur(60px);
     }
 
-    h1, h2, h3, h4 {
+    h1,
+    h2,
+    h3,
+    h4 {
       font-family: 'Space Grotesk', sans-serif;
       line-height: 1.1;
       font-weight: 800;
     }
-    
+
     .text-gradient {
       background: var(--grad-primary);
       -webkit-background-clip: text;
@@ -62,7 +74,9 @@
     /* --- MARQUEE BANNER --- */
     .marquee-bar {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       height: 32px;
       background: rgba(255, 255, 255, 0.04);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -71,11 +85,13 @@
       display: flex;
       align-items: center;
     }
+
     .marquee-track {
       display: flex;
       animation: marquee 30s linear infinite;
       white-space: nowrap;
     }
+
     .marquee-item {
       font-size: 0.75rem;
       font-weight: 600;
@@ -83,15 +99,23 @@
       padding: 0 3rem;
       letter-spacing: 0.03em;
     }
+
     @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
     }
 
     /* --- NAVBAR --- */
     .nav {
       position: fixed;
-      top: 32px; left: 0; right: 0;
+      top: 32px;
+      left: 0;
+      right: 0;
       padding: 1rem 1.5rem;
       display: flex;
       justify-content: space-between;
@@ -99,21 +123,23 @@
       background: rgba(9, 9, 11, 0.7);
       backdrop-filter: blur(20px);
       z-index: 100;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
+
     .nav-brand {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 800;
       color: var(--text-main);
       text-decoration: none;
     }
+
     .nav-back {
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--text-muted);
       text-decoration: none;
       padding: 8px 16px;
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 20px;
     }
 
@@ -128,10 +154,12 @@
       text-align: center;
       margin-bottom: 2rem;
     }
+
     .header-section h1 {
       font-size: clamp(2.2rem, 6vw, 3.5rem);
       margin-bottom: 1rem;
     }
+
     .notice-box {
       background: rgba(16, 185, 129, 0.1);
       border: 1px dashed rgba(16, 185, 129, 0.4);
@@ -151,49 +179,64 @@
       gap: 1rem;
       margin-bottom: 4rem;
     }
+
     .footer-link {
       display: flex;
       align-items: center;
       gap: 1.25rem;
-      background: rgba(255,255,255,0.02);
-      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 14px;
       padding: 1.25rem;
       text-decoration: none;
       color: var(--text-main);
       transition: all 0.3s;
     }
+
     .footer-link:hover {
-      background: rgba(255,255,255,0.04);
-      border-color: rgba(255,255,255,0.15);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.15);
       transform: translateY(-2px);
     }
+
     .fl-icon {
       flex-shrink: 0;
-      width: 44px; height: 44px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 1.3rem;
       transition: all 0.3s;
     }
-    .fl-content { flex: 1; }
+
+    .fl-content {
+      flex: 1;
+    }
+
     .fl-title {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 1.05rem;
       font-weight: 800;
       margin-bottom: 2px;
     }
+
     .fl-desc {
       font-size: 0.88rem;
       color: var(--text-muted);
       line-height: 1.4;
     }
+
     .fl-arrow {
       font-size: 1.2rem;
       color: var(--text-muted);
       transition: all 0.3s;
     }
-    .footer-link:hover .fl-arrow { transform: translateX(4px); }
+
+    .footer-link:hover .fl-arrow {
+      transform: translateX(4px);
+    }
 
     /* --- VALUE PROPOSITION BANNER --- */
     .value-prop {
@@ -207,51 +250,74 @@
       flex-direction: column;
       gap: 1.5rem;
     }
+
     @media (min-width: 640px) {
-      .value-prop { flex-direction: row; align-items: center; padding: 2rem; }
+      .value-prop {
+        flex-direction: row;
+        align-items: center;
+        padding: 2rem;
+      }
     }
+
     .value-prop-icon {
       font-size: 3.5rem;
       background: rgba(16, 185, 129, 0.2);
-      width: 80px; height: 80px;
-      display: flex; justify-content: center; align-items: center;
-      border-radius: 50%; flex-shrink: 0;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      flex-shrink: 0;
       margin: 0 auto;
     }
+
     .value-prop-text h3 {
       font-size: 1.3rem;
       color: #34d399;
       margin-bottom: 0.5rem;
       text-align: center;
     }
+
     @media (min-width: 640px) {
-      .value-prop-text h3 { text-align: left; font-size: 1.5rem; }
+      .value-prop-text h3 {
+        text-align: left;
+        font-size: 1.5rem;
+      }
     }
+
     .value-prop-text p {
       font-size: 1.05rem;
       color: var(--text-main);
       line-height: 1.6;
       text-align: center;
     }
+
     @media (min-width: 640px) {
-      .value-prop-text p { text-align: left; }
+      .value-prop-text p {
+        text-align: left;
+      }
     }
-    .value-prop-text p b { color: #10b981; }
+
+    .value-prop-text p b {
+      color: #10b981;
+    }
 
     /* --- PACKAGES GRID --- */
     .grid-title {
       font-size: 2rem;
       margin-bottom: 1.5rem;
-      border-bottom: 2px solid rgba(255,255,255,0.1);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
       padding-bottom: 0.5rem;
     }
+
     .pkg-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.5rem;
       margin-bottom: 4rem;
     }
-    
+
     /* FEATURED PACK (PAKET LARIS) */
     .pkg-featured {
       grid-column: 1 / -1;
@@ -268,10 +334,12 @@
       align-items: center;
       text-align: center;
     }
+
     .pkg-featured::after {
       content: '🔥 PALING LARIS';
       position: absolute;
-      top: -14px; left: 50%;
+      top: -14px;
+      left: 50%;
       transform: translateX(-50%);
       background: linear-gradient(90deg, var(--brand-pink), var(--brand-cyan));
       color: white;
@@ -283,37 +351,65 @@
       white-space: nowrap;
       box-shadow: 0 4px 12px rgba(236, 72, 153, 0.4);
     }
-    
-    .pkg-featured .pkg-name { font-size: 1.8rem; letter-spacing: -0.5px; margin-bottom: 0.4rem; }
-    .pkg-featured .price-new { font-size: 2.8rem; color: var(--brand-yellow); margin: 6px 0; }
-    .pkg-featured .pkg-desc { font-size: 1rem; color: rgba(255,255,255,0.85); max-width: 500px; }
-    
+
+    .pkg-featured .pkg-name {
+      font-size: 1.8rem;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.4rem;
+    }
+
+    .pkg-featured .price-new {
+      font-size: 2.8rem;
+      color: var(--brand-yellow);
+      margin: 6px 0;
+    }
+
+    .pkg-featured .pkg-desc {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 500px;
+    }
+
     /* FEATURED PACK SECONDARY (PAKET KOMPLIT) */
     .pkg-featured.secondary {
       background: linear-gradient(135deg, rgba(251, 191, 36, 0.12) 0%, rgba(24, 24, 27, 0.95) 100%);
       border: 2px solid rgba(251, 191, 36, 0.45);
       box-shadow: 0 0 25px rgba(251, 191, 36, 0.08);
     }
+
     .pkg-featured.secondary::after {
       content: '⭐ REKOMENDASI LENGKAP';
       background: linear-gradient(90deg, #f59e0b, #fbbf24);
       color: #09090b;
       box-shadow: 0 4px 12px rgba(251, 191, 36, 0.25);
     }
+
     .pkg-featured.secondary .btn-outline {
       border-color: rgba(251, 191, 36, 0.4);
       color: #fbbf24;
     }
+
     .pkg-featured.secondary .btn-outline:hover {
       background: rgba(251, 191, 36, 0.1);
       border-color: #fbbf24;
     }
 
     @media (max-width: 640px) {
-      .pkg-featured { padding: 1.5rem 1.25rem; }
-      .pkg-featured .pkg-name { font-size: 1.5rem; }
-      .pkg-featured .price-new { font-size: 2.2rem; }
-      .pkg-featured .pkg-desc { font-size: 0.9rem; }
+      .pkg-featured {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .pkg-featured .pkg-name {
+        font-size: 1.5rem;
+      }
+
+      .pkg-featured .price-new {
+        font-size: 2.2rem;
+      }
+
+      .pkg-featured .pkg-desc {
+        font-size: 0.9rem;
+      }
     }
 
     @media (min-width: 768px) {
@@ -321,6 +417,7 @@
         grid-template-columns: 1fr 1fr;
         gap: 2rem;
       }
+
       .pkg-featured {
         grid-column: auto;
         margin-top: 0;
@@ -328,11 +425,36 @@
       }
     }
 
-    .pkg-name { font-size: 1.6rem; margin-bottom: 0.5rem; line-height: 1.2; }
-    .pkg-desc { color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem; flex-grow: 1; }
-    .pkg-price { margin-bottom: 1.5rem; }
-    .price-old { text-decoration: line-through; color: var(--text-muted); font-size: 1rem; }
-    .price-new { font-size: 2.2rem; font-family: 'Space Grotesk', sans-serif; font-weight: 900; color: var(--brand-yellow); line-height: 1; }
+    .pkg-name {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .pkg-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .pkg-price {
+      margin-bottom: 1.5rem;
+    }
+
+    .price-old {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .price-new {
+      font-size: 2.2rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 900;
+      color: var(--brand-yellow);
+      line-height: 1;
+    }
 
     /* SMALLER PACKS */
     .pkg-secondary-grid {
@@ -340,24 +462,57 @@
       grid-template-columns: 1fr;
       gap: 1rem;
     }
+
     @media (min-width: 768px) {
-      .pkg-secondary-grid { grid-template-columns: 1fr 1fr 1fr; }
+      .pkg-secondary-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
     }
+
     .pkg-card.small {
       padding: 1.25rem;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
     }
-    .pkg-card.small .pkg-name { font-size: 1rem; margin-bottom: 0.2rem; }
-    .pkg-card.small .pkg-desc { font-size: 0.8rem; margin-bottom: 0.75rem; }
-    .pkg-card.small .price-old { font-size: 0.85rem; }
-    .pkg-card.small .price-new { font-size: 1.4rem; }
-    .pkg-card.small .features-list { margin-bottom: 1rem; }
-    .pkg-card.small .features-list li { font-size: 0.78rem; margin-bottom: 0.35rem; }
-    .pkg-card.small .btn { padding: 10px 16px; font-size: 0.85rem; }
 
-    .features-list { list-style: none; margin-bottom: 1.5rem; }
+    .pkg-card.small .pkg-name {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .pkg-card.small .pkg-desc {
+      font-size: 0.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pkg-card.small .price-old {
+      font-size: 0.85rem;
+    }
+
+    .pkg-card.small .price-new {
+      font-size: 1.4rem;
+    }
+
+    .pkg-card.small .features-list {
+      margin-bottom: 1rem;
+    }
+
+    .pkg-card.small .features-list li {
+      font-size: 0.78rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .pkg-card.small .btn {
+      padding: 10px 16px;
+      font-size: 0.85rem;
+    }
+
+    .features-list {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
     .features-list li {
       font-size: 0.95rem;
       margin-bottom: 0.75rem;
@@ -365,76 +520,161 @@
       align-items: center;
       gap: 10px;
     }
-    .features-list li svg { color: #10b981; flex-shrink: 0; }
+
+    .features-list li svg {
+      color: #10b981;
+      flex-shrink: 0;
+    }
 
     /* --- ADD ONS TABLE --- */
     .addon-card {
       background: var(--bg-card);
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 20px;
       overflow: hidden;
       margin-bottom: 4rem;
     }
+
     .addon-table {
       width: 100%;
       border-collapse: collapse;
     }
-    .addon-table th, .addon-table td {
+
+    .addon-table th,
+    .addon-table td {
       padding: 1.2rem;
       text-align: left;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
+
     .addon-table th {
-      background: rgba(255,255,255,0.02);
+      background: rgba(255, 255, 255, 0.02);
       font-family: 'Space Grotesk', sans-serif;
       font-size: 1rem;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 1px;
     }
-    .addon-table td { font-size: 1rem; }
-    .col-paket { color: var(--brand-yellow); font-weight: 700; font-size: 1.1rem !important; }
-    .col-non { color: var(--text-muted); }
-    .addon-name { font-weight: 800; color: var(--text-main); display: block; margin-bottom: 4px; font-size: 1.1rem; }
-    .addon-desc { font-size: 0.9rem; color: var(--text-muted); font-weight: 400; line-height: 1.4; }
-    
+
+    .addon-table td {
+      font-size: 1rem;
+    }
+
+    .col-paket {
+      color: var(--brand-yellow);
+      font-weight: 700;
+      font-size: 1.1rem !important;
+    }
+
+    .col-non {
+      color: var(--text-muted);
+    }
+
+    .addon-name {
+      font-weight: 800;
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1.1rem;
+    }
+
+    .addon-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
     @media (max-width: 640px) {
-      .addon-table, .addon-table tbody, .addon-table th {
-        display: block; width: 100%;
+
+      .addon-table,
+      .addon-table tbody,
+      .addon-table th {
+        display: block;
+        width: 100%;
       }
-      .addon-table tr { 
-        display: flex; flex-wrap: wrap; 
-        border-bottom: 2px solid rgba(255,255,255,0.1); 
-        padding: 1.2rem 0; 
+
+      .addon-table tr {
+        display: flex;
+        flex-wrap: wrap;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        padding: 1.2rem 0;
       }
-      .addon-table th { display: none; }
-      .addon-table td { border: none; padding: 0.5rem 1.2rem; }
-      .addon-table td:nth-child(1) { width: 100%; }
-      .addon-table td:nth-child(2), .addon-table td:nth-child(3) { 
-        width: 50%; 
-        padding-top: 0.8rem; 
+
+      .addon-table th {
+        display: none;
       }
-      .addon-table td:nth-child(2)::before { 
-        content: 'Harga (Jalur Paket)'; 
-        font-size: 0.8rem; color: var(--brand-yellow); display: block; margin-bottom: 4px; line-height: 1.2;
+
+      .addon-table td {
+        border: none;
+        padding: 0.5rem 1.2rem;
       }
-      .addon-table td:nth-child(3)::before { 
-        content: 'Harga (Barter/Non Paket)'; 
-        font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px; line-height: 1.2;
+
+      .addon-table td:nth-child(1) {
+        width: 100%;
+      }
+
+      .addon-table td:nth-child(2),
+      .addon-table td:nth-child(3) {
+        width: 50%;
+        padding-top: 0.8rem;
+      }
+
+      .addon-table td:nth-child(2)::before {
+        content: 'Harga (Jalur Paket)';
+        font-size: 0.8rem;
+        color: var(--brand-yellow);
+        display: block;
+        margin-bottom: 4px;
+        line-height: 1.2;
+      }
+
+      .addon-table td:nth-child(3)::before {
+        content: 'Harga (Barter/Non Paket)';
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        display: block;
+        margin-bottom: 4px;
+        line-height: 1.2;
       }
     }
 
     /* --- CTA BUTTONS --- */
     .btn {
-      display: inline-flex; justify-content: center; align-items: center;
-      padding: 16px 24px; border-radius: 100px;
-      font-weight: 800; text-decoration: none; cursor: pointer; transition: all 0.3s;
-      width: 100%; border: none; font-size: 1.05rem;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px 24px;
+      border-radius: 100px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+      border: none;
+      font-size: 1.05rem;
     }
-    .btn-gradient { background: var(--grad-primary); color: white; }
-    .btn-gradient:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(6, 182, 212, 0.3); }
-    .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white; }
-    .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+    .btn-gradient {
+      background: var(--grad-primary);
+      color: white;
+    }
+
+    .btn-gradient:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(6, 182, 212, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: white;
+    }
 
     /* --- TESTIMONIALS & FAQ --- */
     .testi-grid {
@@ -443,9 +683,13 @@
       gap: 1.5rem;
       margin-bottom: 4rem;
     }
+
     @media (min-width: 640px) {
-      .testi-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
+
     .testi-card {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(24, 24, 27, 0.8));
       border: 1px solid rgba(16, 185, 129, 0.2);
@@ -453,15 +697,18 @@
       padding: 1.5rem;
       position: relative;
     }
+
     .testi-card::before {
       content: '💬';
       position: absolute;
-      top: -12px; left: 1rem;
+      top: -12px;
+      left: 1rem;
       font-size: 1.5rem;
       background: var(--bg-dark);
       border-radius: 50%;
       padding: 0 4px;
     }
+
     .testi-text {
       font-size: 1.05rem;
       color: var(--text-main);
@@ -469,6 +716,7 @@
       margin-bottom: 1rem;
       line-height: 1.6;
     }
+
     .testi-author {
       font-size: 0.95rem;
       color: #34d399;
@@ -481,12 +729,14 @@
       gap: 1rem;
       margin-bottom: 4rem;
     }
+
     .faq-item {
       background: var(--bg-card);
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       padding: 1.5rem;
     }
+
     .faq-q {
       font-size: 1.15rem;
       font-weight: 800;
@@ -495,7 +745,12 @@
       display: flex;
       gap: 8px;
     }
-    .faq-q::before { content: 'Q:'; color: rgba(255,255,255,0.4); }
+
+    .faq-q::before {
+      content: 'Q:';
+      color: rgba(255, 255, 255, 0.4);
+    }
+
     .faq-a {
       font-size: 1.05rem;
       color: var(--text-muted);
@@ -503,10 +758,15 @@
       display: flex;
       gap: 8px;
     }
-    .faq-a::before { content: 'A:'; color: rgba(255,255,255,0.4); font-weight: 800; }
 
+    .faq-a::before {
+      content: 'A:';
+      color: rgba(255, 255, 255, 0.4);
+      font-weight: 800;
+    }
   </style>
 </head>
+
 <body>
   <!-- SCROLLING MARQUEE -->
   <div class="marquee-bar">
@@ -527,9 +787,11 @@
 
   <div class="container">
     <div class="header-section">
-      <img src="../pamulang-logo.jpg" alt="Pamulang Viral" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.15); box-shadow: 0 4px 20px rgba(6, 182, 212, 0.2); display: block; margin: 0 auto 1rem;">
+      <img src="../pamulang-logo.jpg" alt="Pamulang Viral"
+        style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.15); box-shadow: 0 4px 20px rgba(6, 182, 212, 0.2); display: block; margin: 0 auto 1rem;">
       <h1>Ratecard & <span class="text-gradient">Media Kit</span></h1>
-      <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 1.1rem;">Pilih paket yang paling pas dengan budget promosi bisnis Anda. Tim kami siap memberikan hasil liputan terbaik.</p>
+      <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 1.1rem;">Pilih paket yang paling
+        pas dengan budget promosi bisnis Anda. Tim kami siap memberikan hasil liputan terbaik.</p>
     </div>
 
     <!-- VALUE PROPOSITION -->
@@ -537,17 +799,25 @@
       <div class="value-prop-icon">🤝</div>
       <div class="value-prop-text">
         <h3>Bayangkan Harga Semurah Ini!</h3>
-        <p>Paket kami sudah mencakup <b>Biaya Kunjungan Shooting</b>, <b>Editing Professional</b>, <b>Voice Over</b>, hingga <b>Scripting</b>. Di agensi lain biayanya bisa jutaan, tapi bersama Pamulang Viral, Anda hanya perlu bayar harga terjangkau dan sediakan produk/makanan <i>free</i> untuk tim kami di lokasi. <b>Murah Banget Kan?</b></p>
+        <p>Paket kami sudah mencakup <b>Biaya Kunjungan Shooting</b>, <b>Editing Professional</b>, <b>Voice Over</b>,
+          hingga <b>Scripting</b>. Di agensi lain biayanya bisa jutaan, tapi bersama Pamulang Viral, Anda hanya perlu
+          bayar harga terjangkau dan sediakan produk/makanan <i>free</i> untuk tim kami di lokasi. <b>Murah Banget
+            Kan?</b></p>
       </div>
     </div>
 
     <!-- PAKET BUNDLING -->
-    <h2 class="grid-title">1. Paket Bundling (Paling Laris & Hemat) 🏆</h2>
-    <p style="color: var(--text-muted); margin-top: -1rem; margin-bottom: 1.5rem;">Cocok untuk Kaka yang mau viral di banyak tempat sekaligus dengan harga lebih murah!</p>
-    
+    <h2 class="grid-title">1. Paket Bundling 🏆</h2>
+    <p style="color: var(--text-muted); margin-top: -1rem; margin-bottom: 1.5rem;">Cocok untuk Kaka yang mau viral di
+      banyak tempat sekaligus dengan harga lebih murah!</p>
+
     <div style="text-align: center; margin-bottom: 2rem;">
       <div class="notice-box" style="margin-bottom: 0;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 6px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 6px;">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
         Semua Postingan Otomatis Mirroring ke IG, TikTok & Facebook!
       </div>
     </div>
@@ -556,29 +826,56 @@
       <!-- PAKET LARIS (THE STAR) -->
       <div class="pkg-featured">
         <div class="pkg-name">Paket Laris</div>
-        <p class="pkg-desc">Dibuatkan <b style="color: var(--brand-cyan);">3 versi video berbeda</b> untuk tiap akun tayang!</p>
+        <p class="pkg-desc">Dibuatkan <b style="color: var(--brand-cyan);">3 versi video berbeda</b> untuk tiap akun
+          tayang!</p>
         <div class="pkg-price">
           <div class="price-old" style="font-size: 1.1rem;">Rp699.000</div>
-          <div class="price-new" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;">Rp450k <span style="font-size: 0.9rem; color: #10b981; background: rgba(16, 185, 129, 0.15); padding: 4px 12px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.3); white-space: nowrap;">Hemat 249Rb!</span></div>
+          <div class="price-new"
+            style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;">Rp450k <span
+              style="font-size: 0.9rem; color: #10b981; background: rgba(16, 185, 129, 0.15); padding: 4px 12px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.3); white-space: nowrap;">Hemat
+              249Rb!</span></div>
         </div>
-        <ul class="features-list" style="max-width: 320px; margin: 1.5rem auto; text-align: left; display: flex; flex-direction: column; gap: 14px; padding: 0;">
+        <ul class="features-list"
+          style="max-width: 320px; margin: 1.5rem auto; text-align: left; display: flex; flex-direction: column; gap: 14px; padding: 0;">
           <li style="align-items: flex-start; display: flex; gap: 10px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #10b981; flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="color: #10b981; flex-shrink: 0; margin-top: 3px;">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
             <span>Tayang @pamulangviral</span>
           </li>
           <li style="align-items: flex-start; display: flex; gap: 10px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #10b981; flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="color: #10b981; flex-shrink: 0; margin-top: 3px;">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
             <span>Tayang @tangsel.viral</span>
           </li>
           <li style="align-items: flex-start; display: flex; gap: 10px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #10b981; flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="color: #10b981; flex-shrink: 0; margin-top: 3px;">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
             <div>
-              <b style="color: var(--brand-cyan);">Bonus 1 Akun Lainnya</b>
-              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">(Bebas Pilih Area Regional)</div>
+              <b style="color: var(--brand-cyan);">Bonus 1 Akun Regional</b>
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">(Bebas Pilih Area Regional -
+                Bintaro/BSD/Sawangan/Cileungsi)</div>
+            </div>
+          </li>
+          <li style="align-items: flex-start; display: flex; gap: 10px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="color: #10b981; flex-shrink: 0; margin-top: 3px;">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <div>
+              <span>Mirroring Semua Jaringan Akun</span>
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">(IG, TikTok, FB, Threads)
+              </div>
             </div>
           </li>
         </ul>
-        <button class="btn btn-gradient" onclick="book('Paket Laris (Rp450k)')" style="max-width: 340px; font-size: 1.05rem; padding: 16px;">Amankan Slot Laris</button>
+        <button class="btn btn-gradient" onclick="book('Paket Laris (Rp450k)')"
+          style="max-width: 340px; font-size: 1.05rem; padding: 16px;">Amankan Slot Laris</button>
       </div>
 
       <!-- PAKET KOMPLIT -->
@@ -587,43 +884,70 @@
         <p class="pkg-desc">Coverage penuh semua akun + Sesi Live Streaming eksklusif!</p>
         <div class="pkg-price">
           <div class="price-old" style="font-size: 1.1rem;">Rp999.000</div>
-          <div class="price-new" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;">Rp700k <span style="font-size: 0.9rem; color: #10b981; background: rgba(16, 185, 129, 0.15); padding: 4px 12px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.3); white-space: nowrap;">Hemat 299Rb!</span></div>
+          <div class="price-new"
+            style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;">Rp700k <span
+              style="font-size: 0.9rem; color: #10b981; background: rgba(16, 185, 129, 0.15); padding: 4px 12px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.3); white-space: nowrap;">Hemat
+              299Rb!</span></div>
         </div>
-        <ul class="features-list" style="max-width: 320px; margin: 1.5rem auto; text-align: left; display: flex; flex-direction: column; gap: 14px; padding: 0;">
+        <ul class="features-list"
+          style="max-width: 320px; margin: 1.5rem auto; text-align: left; display: flex; flex-direction: column; gap: 14px; padding: 0;">
           <li style="align-items: flex-start; display: flex; gap: 10px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #fbbf24; flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="color: #fbbf24; flex-shrink: 0; margin-top: 3px;">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
             <span>Tayang @pamulangviral</span>
           </li>
           <li style="align-items: flex-start; display: flex; gap: 10px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #fbbf24; flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="color: #fbbf24; flex-shrink: 0; margin-top: 3px;">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
             <span>Tayang @tangsel.viral</span>
           </li>
           <li style="align-items: flex-start; display: flex; gap: 10px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #fbbf24; flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="color: #fbbf24; flex-shrink: 0; margin-top: 3px;">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
             <div>
               <b style="color: #fbbf24;">Bonus 1 Akun Regional</b>
-              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">(Bintaro, BSD, Sawangan, Cileungsi)</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">(Bebas Pilih Area Regional -
+                Bintaro/BSD/Sawangan/Cileungsi)</div>
             </div>
           </li>
           <li style="align-items: flex-start; display: flex; gap: 10px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #fbbf24; flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="color: #fbbf24; flex-shrink: 0; margin-top: 3px;">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
             <div>
               <span>Live Streaming @pamulangviral</span>
-              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">(Bebas Pilih IG / TikTok)</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">(Bebas Pilih IG / TikTok)
+              </div>
             </div>
           </li>
           <li style="align-items: flex-start; display: flex; gap: 10px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #fbbf24; flex-shrink: 0; margin-top: 3px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span>Mirroring Semua Jaringan Akun</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="color: #fbbf24; flex-shrink: 0; margin-top: 3px;">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <div>
+              <span>Mirroring Semua Jaringan Akun</span>
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">(IG, TikTok, FB, Threads)
+              </div>
+            </div>
           </li>
         </ul>
-        <button class="btn btn-outline" onclick="book('Paket Komplit (Rp700k)')" style="max-width: 340px; font-size: 1.05rem; padding: 16px;">Pilih Paket Komplit</button>
+        <button class="btn btn-outline" onclick="book('Paket Komplit (Rp700k)')"
+          style="max-width: 340px; font-size: 1.05rem; padding: 16px;">Pilih Paket Komplit</button>
       </div>
     </div>
 
     <!-- JASA LIPUTAN -->
     <h2 class="grid-title">2. Jasa Liputan 🎥</h2>
-    <p style="color: var(--text-muted); margin-top: -1rem; margin-bottom: 1.5rem;">Tim kami datang ke lokasi, ambil video, edit, dan langsung tayang. Kaka tinggal siapkan produknya!</p>
+    <p style="color: var(--text-muted); margin-top: -1rem; margin-bottom: 1.5rem;">Tim kami datang ke lokasi, ambil
+      video, edit, dan langsung tayang. Kaka tinggal siapkan produknya!</p>
     <div class="pkg-secondary-grid" style="margin-bottom: 4rem;">
       <!-- Paket Pamvil -->
       <div class="pkg-card small">
@@ -634,23 +958,37 @@
           <div class="price-new">Rp300k</div>
         </div>
         <ul class="features-list">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Tim Liputan ke Lokasi</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Termasuk Editing & VO</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Tim Liputan ke Lokasi</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Termasuk Editing & VO</li>
         </ul>
         <button class="btn btn-outline" onclick="book('Liputan @pamulangviral (Rp300k)')">Pilih Layanan</button>
       </div>
 
       <!-- Paket Tangsel -->
       <div class="pkg-card small">
-        <div class="pkg-name">Liputan @tangsel.viral <span style="font-size: 0.65rem; background: rgba(236, 72, 153, 0.15); color: #f9a8d4; padding: 3px 8px; border-radius: 6px; vertical-align: middle;">PROMO</span></div>
+        <div class="pkg-name">Liputan @tangsel.viral <span
+            style="font-size: 0.65rem; background: rgba(236, 72, 153, 0.15); color: #f9a8d4; padding: 3px 8px; border-radius: 6px; vertical-align: middle;">PROMO</span>
+        </div>
         <p class="pkg-desc">Tayang eksklusif di akun @tangsel.viral.</p>
         <div class="pkg-price">
           <div class="price-old">Rp299k</div>
           <div class="price-new">Rp150k</div>
         </div>
         <ul class="features-list">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Tim Liputan ke Lokasi</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Termasuk Editing & VO</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Tim Liputan ke Lokasi</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Termasuk Editing & VO</li>
         </ul>
         <button class="btn btn-outline" onclick="book('Liputan @tangsel.viral (Rp150k)')">Pilih Layanan</button>
       </div>
@@ -663,10 +1001,17 @@
           <div class="price-new">Rp50k</div>
         </div>
         <ul class="features-list">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Tim Liputan ke Lokasi</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Tayang 1 Akun Regional</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Tim Liputan ke Lokasi</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Tayang 1 Akun Regional</li>
         </ul>
-        <button class="btn btn-outline" onclick="book('Liputan Bintaro/Sawangan/BSD/Cileungsi (50k)')">Pilih Layanan</button>
+        <button class="btn btn-outline" onclick="book('Liputan Bintaro/Sawangan/BSD/Cileungsi (50k)')">Pilih
+          Layanan</button>
       </div>
 
       <!-- Paket Jakarta Viral -->
@@ -677,8 +1022,14 @@
           <div class="price-new">Rp75k</div>
         </div>
         <ul class="features-list">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Tim Liputan ke Lokasi</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Tayang 1 Akun Jakarta</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Tim Liputan ke Lokasi</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Tayang 1 Akun Jakarta</li>
         </ul>
         <button class="btn btn-outline" onclick="book('Liputan Jakarta Viral (75k)')">Pilih Layanan</button>
       </div>
@@ -686,7 +1037,8 @@
 
     <!-- JASA POSTING / PAID PROMOTE -->
     <h2 class="grid-title">3. Jasa Posting / Paid Promote 📱</h2>
-    <p style="color: var(--text-muted); margin-top: -1rem; margin-bottom: 1.5rem;">Kaka sudah punya video atau foto sendiri? Kami bantu tayangkan agar viral!</p>
+    <p style="color: var(--text-muted); margin-top: -1rem; margin-bottom: 1.5rem;">Kaka sudah punya video atau foto
+      sendiri? Kami bantu tayangkan agar viral!</p>
     <div class="pkg-secondary-grid" style="margin-bottom: 4rem;">
       <div class="pkg-card small">
         <div class="pkg-name">Posting @pamulangviral</div>
@@ -695,7 +1047,10 @@
           <div class="price-new">Rp200k</div>
         </div>
         <ul class="features-list">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Tayang @pamulangviral</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Tayang @pamulangviral</li>
         </ul>
         <button class="btn btn-outline" onclick="book('Paid Promote @pamulangviral (200k)')">Pilih Layanan</button>
       </div>
@@ -707,7 +1062,10 @@
           <div class="price-new">Rp100k</div>
         </div>
         <ul class="features-list">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Tayang @tangsel.viral</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Tayang @tangsel.viral</li>
         </ul>
         <button class="btn btn-outline" onclick="book('Paid Promote @tangsel.viral (100k)')">Pilih Layanan</button>
       </div>
@@ -738,16 +1096,22 @@
               <span class="addon-name">Add On: Editing Video</span>
               <span class="addon-desc">Jasa editing untuk 1 video (materi dari klien/tim).</span>
             </td>
-            <td class="col-paket">Rp50.000 <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/ video</span></td>
-            <td class="col-non">Rp100.000 <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/ video</span></td>
+            <td class="col-paket">Rp50.000 <span
+                style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/ video</span></td>
+            <td class="col-non">Rp100.000 <span
+                style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/ video</span></td>
           </tr>
           <tr>
             <td>
-              <span class="addon-name">Pin Post Sosmed <span style="color: white; font-size: 0.75rem; background: #ef4444; padding: 3px 8px; border-radius: 4px; margin-left: 6px;">Slot Terbatas</span></span>
+              <span class="addon-name">Pin Post Sosmed <span
+                  style="color: white; font-size: 0.75rem; background: #ef4444; padding: 3px 8px; border-radius: 4px; margin-left: 6px;">Slot
+                  Terbatas</span></span>
               <span class="addon-desc">Video dipin di baris teratas profil (harga per hari).</span>
             </td>
-            <td class="col-paket">Rp30.000 <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/ hari</span></td>
-            <td class="col-non">Rp50.000 <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/ hari</span></td>
+            <td class="col-paket">Rp30.000 <span
+                style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/ hari</span></td>
+            <td class="col-non">Rp50.000 <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/
+                hari</span></td>
           </tr>
           <tr>
             <td>
@@ -778,8 +1142,10 @@
               <span class="addon-name">Revisi Video (Major)</span>
               <span class="addon-desc">Revisi minor (Typo/Caption) GRATIS. Revisi video major berbayar.</span>
             </td>
-            <td class="col-paket">Rp50.000 <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/ video</span></td>
-            <td class="col-non">Rp150.000 <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/ video</span></td>
+            <td class="col-paket">Rp50.000 <span
+                style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/ video</span></td>
+            <td class="col-non">Rp150.000 <span
+                style="font-size: 0.85rem; font-weight: 400; color: var(--text-muted);">/ video</span></td>
           </tr>
           <tr>
             <td>
@@ -796,21 +1162,48 @@
     <!-- NOTE: PERBEDAAN BENEFIT UMKM & CORPORATE -->
     <h2 class="grid-title">5. Benefit Layanan (UMKM vs Corporate)</h2>
     <div class="testi-grid" style="margin-bottom: 4rem;">
-      <div class="testi-card" style="border-color: rgba(6, 182, 212, 0.3); background: linear-gradient(135deg, rgba(6, 182, 212, 0.05), rgba(24, 24, 27, 0.8));">
-        <div style="color: var(--brand-cyan); font-weight: 800; font-size: 1.25rem; margin-bottom: 1rem; font-family: 'Space Grotesk', sans-serif;">📝 Jalur UMKM (Sesuai Ratecard)</div>
+      <div class="testi-card"
+        style="border-color: rgba(6, 182, 212, 0.3); background: linear-gradient(135deg, rgba(6, 182, 212, 0.05), rgba(24, 24, 27, 0.8));">
+        <div
+          style="color: var(--brand-cyan); font-weight: 800; font-size: 1.25rem; margin-bottom: 1rem; font-family: 'Space Grotesk', sans-serif;">
+          📝 Jalur UMKM (Sesuai Ratecard)</div>
         <ul class="features-list" style="margin-bottom: 0;">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Terima jadi, semua konten diserahkan ke tim.</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Brief hanya untuk panduan ide konten.</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Free revisi minor 1x setelah tayang.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Terima jadi, semua konten diserahkan ke tim.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Brief hanya untuk panduan ide konten.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Free revisi minor 1x setelah tayang.</li>
         </ul>
       </div>
-      <div class="testi-card" style="border-color: rgba(251, 191, 36, 0.3); background: linear-gradient(135deg, rgba(251, 191, 36, 0.05), rgba(24, 24, 27, 0.8));">
-        <div style="color: var(--brand-yellow); font-weight: 800; font-size: 1.25rem; margin-bottom: 1rem; font-family: 'Space Grotesk', sans-serif;">💼 Jalur Corporate / Brand</div>
+      <div class="testi-card"
+        style="border-color: rgba(251, 191, 36, 0.3); background: linear-gradient(135deg, rgba(251, 191, 36, 0.05), rgba(24, 24, 27, 0.8));">
+        <div
+          style="color: var(--brand-yellow); font-weight: 800; font-size: 1.25rem; margin-bottom: 1rem; font-family: 'Space Grotesk', sans-serif;">
+          💼 Jalur Corporate / Brand</div>
         <ul class="features-list" style="margin-bottom: 0;">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Ada preview sebelum tayang & menerima brief.</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Revisi mayor 2x, minor 3x, dan 1x setelah tayang.</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Bebas pilih jadwal & proses didahulukan.</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Free pinpost 3 hari & story di beberapa akun lain.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Ada preview sebelum tayang & menerima brief.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Revisi mayor 2x, minor 3x, dan 1x setelah tayang.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Bebas pilih jadwal & proses didahulukan.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg> Free pinpost 3 hari & story di beberapa akun lain.</li>
         </ul>
       </div>
     </div>
@@ -819,17 +1212,25 @@
     <h2 class="grid-title">6. Apa Kata Mereka?</h2>
     <div class="testi-grid" style="margin-bottom: 1.5rem;">
       <div class="testi-card">
-        <p class="testi-text">"Gila min, semenjak video tayang di Pamulang Viral, warung saya antri terus dari buka sampe tutup! Terpaksa nambah stok ayam 2x lipat."</p>
+        <p class="testi-text">"Gila min, semenjak video tayang di Pamulang Viral, warung saya antri terus dari buka
+          sampe tutup! Terpaksa nambah stok ayam 2x lipat."</p>
         <div class="testi-author">Ayam Bakar Madu (Pamulang)</div>
       </div>
       <div class="testi-card">
-        <p class="testi-text">"Puas banget sama hasil videonya, elegan dan bikin ngiler. Desy VO-nya enak banget didenger. Modal 450rb balik modal di hari pertama tayang!"</p>
+        <p class="testi-text">"Puas banget sama hasil videonya, elegan dan bikin ngiler. Desy VO-nya enak banget
+          didenger. Modal 450rb balik modal di hari pertama tayang!"</p>
         <div class="testi-author">Owner Coffeeshop (Pamulang)</div>
       </div>
     </div>
     <div style="text-align: center; margin-bottom: 4rem;">
-      <a href="https://www.instagram.com/stories/highlights/18087292961106626/" target="_blank" class="btn btn-outline" style="max-width: 320px; display: inline-flex; gap: 8px; border-color: rgba(236, 72, 153, 0.4); color: #f9a8d4; font-size: 0.95rem;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+      <a href="https://www.instagram.com/stories/highlights/18087292961106626/" target="_blank" class="btn btn-outline"
+        style="max-width: 320px; display: inline-flex; gap: 8px; border-color: rgba(236, 72, 153, 0.4); color: #f9a8d4; font-size: 0.95rem;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
         Cek Testimoni Lain di IG
       </a>
     </div>
@@ -839,25 +1240,41 @@
     <div class="faq-list">
       <div class="faq-item">
         <div class="faq-q">Bayarnya kapan min?</div>
-        <div class="faq-a"><div>Pembayaran harus <b>LUNAS maksimal H-2</b> sebelum hari liputan untuk mengunci jadwal tim kami.</div></div>
+        <div class="faq-a">
+          <div>Pembayaran harus <b>LUNAS maksimal H-2</b> sebelum hari liputan untuk mengunci jadwal tim kami.</div>
+        </div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Syarat produk untuk tim liputan?</div>
-        <div class="faq-a"><div>Cukup sediakan menu andalan toko Anda yang mau divideoin untuk dinikmati tim kami secara GRATIS di lokasi.</div></div>
+        <div class="faq-a">
+          <div>Cukup sediakan menu andalan toko Anda yang mau divideoin untuk dinikmati tim kami secara GRATIS di
+            lokasi.</div>
+        </div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Kapan videonya tayang?</div>
-        <div class="faq-a"><div>Estimasi proses editing maksimal <b>3-5 hari kerja</b>. Video akan langsung kami tayangkan agar segera viral!</div></div>
+        <div class="faq-a">
+          <div>Estimasi proses editing maksimal <b>3-5 hari kerja</b>. Video akan langsung kami tayangkan agar segera
+            viral!</div>
+        </div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Prosedur setelah bayar, apa yang harus saya lakukan?</div>
-        <div class="faq-a"><div>Setelah pembayaran terkonfirmasi, Anda cukup duduk tenang! Admin kami (MinPri) akan memandu semua langkah dan persiapan selanjutnya secara detail. Jika ada keraguan atau pertanyaan, jangan sungkan untuk langsung DM IG <a href="https://instagram.com/pamulangviral" target="_blank" style="color: var(--brand-cyan); text-decoration: none; font-weight: 700;">@pamulangviral</a> atau <i>chat</i> <b style="color: var(--brand-cyan);">MinPri</b>. Transaksi dan jadwal Anda dijamin aman 100%!</div></div>
+        <div class="faq-a">
+          <div>Setelah pembayaran terkonfirmasi, Anda cukup duduk tenang! Admin kami (MinPri) akan memandu semua langkah
+            dan persiapan selanjutnya secara detail. Jika ada keraguan atau pertanyaan, jangan sungkan untuk langsung DM
+            IG <a href="https://instagram.com/pamulangviral" target="_blank"
+              style="color: var(--brand-cyan); text-decoration: none; font-weight: 700;">@pamulangviral</a> atau
+            <i>chat</i> <b style="color: var(--brand-cyan);">MinPri</b>. Transaksi dan jadwal Anda dijamin aman 100%!
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- FOOTER LINKS -->
     <div class="footer-links">
-      <a href="javascript:void(0)" onclick="book('Tambah Akun di Jaringan Viral Lainnya')" class="footer-link" style="border-color: rgba(16, 185, 129, 0.15);">
+      <a href="javascript:void(0)" onclick="book('Tambah Akun di Jaringan Viral Lainnya')" class="footer-link"
+        style="border-color: rgba(16, 185, 129, 0.15);">
         <div class="fl-icon" style="background: rgba(16, 185, 129, 0.08); color: #34d399;">🌐</div>
         <div class="fl-content">
           <div class="fl-title" style="color: #34d399;">Target Pasar di Daerah Lain?</div>
@@ -876,7 +1293,8 @@
     </div>
   </div>
 
-  <footer style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 1rem; border-top: 1px solid rgba(255,255,255,0.05);">
+  <footer
+    style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 1rem; border-top: 1px solid rgba(255,255,255,0.05);">
     <p>© 2026 Pamulang Viral - C8tive Studio.</p>
   </footer>
 
@@ -887,4 +1305,5 @@
     }
   </script>
 </body>
+
 </html>
