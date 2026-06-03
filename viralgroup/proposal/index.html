@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Proposal Penawaran Promosi & Publikasi | Viral Group</title>
+
+  <link rel="icon" type="image/png" href="../pamulang-logo.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-dark: #09090b;
+      --bg-card: #18181b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --brand-cyan: #06b6d4;
+      --brand-pink: #ec4899;
+      --brand-green: #10b981;
+      --brand-yellow: #eab308;
+      --grad-primary: linear-gradient(135deg, var(--brand-cyan), var(--brand-pink));
+      --shadow-premium: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      top: -20vh;
+      left: -20vw;
+      width: 70vw;
+      height: 70vw;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, rgba(9, 9, 11, 0) 70%);
+      border-radius: 50%;
+      z-index: -1;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    /* --- LAYOUT --- */
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* CUSTOMIZER SIDEBAR (Hidden on print) */
+    .customizer {
+      width: 320px;
+      background: #121214;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2rem 1.5rem;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .customizer h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 0.75rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 0.75rem;
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--brand-cyan);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
+    }
+
+    .btn-print {
+      background: var(--grad-primary);
+      color: white;
+      font-weight: 700;
+      border: none;
+      border-radius: 30px;
+      padding: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1rem;
+      transition: all 0.3s;
+      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3);
+      margin-top: 1rem;
+    }
+
+    .btn-print:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(6, 182, 212, 0.5);
+    }
+
+    .btn-back {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-muted);
+      border-radius: 30px;
+      padding: 0.75rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .btn-back:hover {
+      border-color: #fff;
+      color: #fff;
+    }
+
+    /* MAIN PROPOSAL AREA */
+    .proposal-viewer {
+      margin-left: 320px;
+      flex: 1;
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #0d0d10;
+    }
+
+    /* PROPOSAL PAGES (Paper Simulation) */
+    .proposal-page {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 800px; /* Standard A4 proportion on web screen */
+      min-height: 1130px; /* A4 aspect ratio height scale */
+      padding: 4.5rem;
+      margin-bottom: 3rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: var(--shadow-premium);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* PAGE STYLING ELEMENT */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .page-header-logo {
+      height: 28px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .page-header-logo img {
+      height: 24px;
+      width: 24px;
+      border-radius: 50%;
+    }
+
+    .page-header-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1rem;
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .page-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* SPECIFIC ELEMENTS */
+    h1.proposal-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .text-gradient {
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    h2.section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      color: var(--brand-cyan);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3.subsection-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+
+    p.paragraph {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.6;
+    }
+
+    p.paragraph strong {
+      color: #fff;
+    }
+
+    /* GRID LISTS */
+    .icon-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .icon-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+
+    .icon-list li strong {
+      color: #fff;
+    }
+
+    .icon-list li svg {
+      color: var(--brand-cyan);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .grid-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .grid-card.featured {
+      border-color: rgba(6, 182, 212, 0.4);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(24, 24, 27, 0.95));
+    }
+
+    .grid-card.featured-gold {
+      border-color: rgba(251, 191, 36, 0.4);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(24, 24, 27, 0.95));
+    }
+
+    /* COVER PAGE SPECIFICS */
+    .cover-page-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+      padding: 2rem 0;
+    }
+
+    .cover-badge {
+      background: rgba(6, 182, 212, 0.15);
+      border: 1px solid var(--brand-cyan);
+      color: var(--brand-cyan);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .cover-meta-box {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      width: 100%;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      text-align: left;
+      gap: 1.5rem;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .meta-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* STATS GRID */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 1.25rem 0.75rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--brand-cyan);
+      margin-bottom: 2px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* PACKAGE TABLES / LISTS */
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 8px 0 16px;
+    }
+
+    .price-old-prop {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .price-new-prop {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--brand-yellow);
+    }
+
+    .bullet-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .bullet-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bullet-features li svg {
+      color: var(--brand-green);
+      flex-shrink: 0;
+    }
+
+    /* TABLE */
+    .prop-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    .prop-table th,
+    .prop-table td {
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .prop-table th {
+      background: rgba(255, 255, 255, 0.02);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+
+    .prop-table td.col-highlight {
+      color: var(--brand-yellow);
+      font-weight: 700;
+    }
+
+    /* WORKFLOW GRID */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .flow-step {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .flow-num {
+      background: var(--brand-cyan);
+      color: #09090b;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin: 0 auto 0.75rem;
+    }
+
+    .flow-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .flow-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .special-notes-box {
+      margin-top: 1.5rem;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px dashed rgba(16, 185, 129, 0.3);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .special-notes-box h4 {
+      color: var(--brand-green);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    /* SCREEN RESPONSIVENESS */
+    @media (max-width: 1100px) {
+      .app-container {
+        flex-direction: column;
+      }
+
+      .customizer {
+        width: 100%;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 1.5rem;
+      }
+
+      .proposal-viewer {
+        margin-left: 0;
+        padding: 1.5rem 1rem;
+      }
+
+      .proposal-page {
+        padding: 2rem 1.5rem;
+        min-height: auto;
+      }
+    }
+
+    /* --- PRINT STYLES (THE CORE ENGINE) --- */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #111827 !important;
+        font-size: 11pt;
+      }
+
+      .customizer,
+      .ambient-glow,
+      .no-print {
+        display: none !important;
+      }
+
+      .proposal-viewer {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+      }
+
+      .proposal-page {
+        background: #ffffff !important;
+        color: #111827 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 297mm !important; /* Force A4 Exact Height */
+        padding: 15mm 20mm !important;
+        margin-bottom: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always !important; /* Force new sheet for each section */
+        page-break-inside: avoid !important;
+      }
+
+      .proposal-page:last-child {
+        page-break-after: avoid !important;
+      }
+
+      .page-header {
+        border-bottom: 1px solid #e5e7eb !important;
+      }
+
+      .page-header-logo {
+        color: #111827 !important;
+      }
+
+      .page-header-logo img {
+        filter: grayscale(1) contrast(1.2);
+      }
+
+      .page-header-tag {
+        color: #6b7280 !important;
+      }
+
+      .page-footer {
+        border-top: 1px solid #e5e7eb !important;
+        color: #6b7280 !important;
+      }
+
+      /* COLOR REMAPPING FOR PRINT */
+      .text-gradient {
+        background: none !important;
+        -webkit-text-fill-color: initial !important;
+        color: #06b6d4 !important;
+        font-weight: 800;
+      }
+
+      h1, h2, h3, h4, strong, .meta-value, .flow-title {
+        color: #111827 !important;
+      }
+
+      h2.section-title {
+        color: #0891b2 !important;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 4px;
+      }
+
+      p.paragraph, .icon-list li, .bullet-features li, .stat-label, .prop-table td {
+        color: #374151 !important;
+      }
+
+      /* CARDS FOR PRINT */
+      .grid-card {
+        background: #f9fafb !important;
+        border: 1px solid #e5e7eb !important;
+      }
+
+      .grid-card.featured {
+        background: #f0fdfa !important;
+        border: 2px solid #0d9488 !important;
+      }
+
+      .grid-card.featured-gold {
+        background: #fefbeb !important;
+        border: 2px solid #d97706 !important;
+      }
+
+      .stat-card {
+        background: #f9fafb !important;
+        border: 1px solid #e5e7eb !important;
+      }
+
+      .stat-num {
+        color: #0891b2 !important;
+      }
+
+      .price-new-prop {
+        color: #b45309 !important;
+      }
+
+      .price-old-prop {
+        color: #9ca3af !important;
+      }
+
+      .flow-step {
+        background: #f9fafb !important;
+        border: 1px solid #e5e7eb !important;
+      }
+
+      .flow-num {
+        background: #0891b2 !important;
+        color: #ffffff !important;
+      }
+
+      .special-notes-box {
+        background: #f0fdf4 !important;
+        border: 1px dashed #4ade80 !important;
+      }
+
+      .special-notes-box h4 {
+        color: #166534 !important;
+      }
+
+      .prop-table th {
+        background: #f3f4f6 !important;
+        color: #4b5563 !important;
+        border-bottom: 1px solid #d1d5db !important;
+      }
+
+      .prop-table td {
+        border-bottom: 1px solid #e5e7eb !important;
+      }
+
+      .prop-table td.col-highlight {
+        color: #b45309 !important;
+      }
+
+      svg {
+        stroke: #0891b2 !important;
+      }
+
+      .bullet-features li svg {
+        stroke: #166534 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ambient-glow"></div>
+
+  <div class="app-container">
+    <!-- PANEL INPUT / CUSTOMIZER (Hidden in Print) -->
+    <aside class="customizer no-print">
+      <h2>⚙️ Proposal Editor</h2>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: -0.5rem;">Sesuaikan isi proposal di bawah ini sebelum dicetak/disimpan ke PDF.</p>
+
+      <div class="form-group">
+        <label for="input-client">Nama Toko / Klien</label>
+        <input type="text" id="input-client" value="Nama Bisnis Kaka" placeholder="cth: Kopi Nako Pamulang, Klinik Cantik" oninput="updateProposal()" />
+      </div>
+
+      <div class="form-group">
+        <label for="input-category">Kategori Bisnis</label>
+        <select id="input-category" onchange="updateProposal()">
+          <option value="F&B / Kuliner">F&B / Kuliner</option>
+          <option value="Klinik Kecantikan">Klinik Kecantikan</option>
+          <option value="Ruko / Bisnis Lokal">Ruko / Bisnis Lokal</option>
+          <option value="Fashion & Retail">Fashion & Retail</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="input-sales">Sales Representative</label>
+        <input type="text" id="input-sales" value="Tim Sales Viral Group" placeholder="Nama tim sales anda" oninput="updateProposal()" />
+      </div>
+
+      <div class="form-group">
+        <label for="input-bonus">Catatan Promo Spesial</label>
+        <textarea id="input-bonus" rows="3" placeholder="cth: Free Tambah 1 Story Post jika deal minggu ini!" oninput="updateProposal()"></textarea>
+      </div>
+
+      <button class="btn-print" onclick="window.print()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Cetak / Simpan PDF
+      </button>
+
+      <a href="../ratecard/" class="btn-back">
+        ← Kembali ke Ratecard
+      </a>
+
+      <div style="font-size: 0.75rem; color: var(--text-muted); text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1rem; margin-top: auto;">
+        <p>💡 <b>Tips Cetak PDF:</b><br>Pada setelan browser cetak, pilih <b>"Save as PDF"</b>, aktifkan opsi <b>"Background graphics"</b> (Grafis latar belakang) agar warnanya ikut tercetak, dan matikan opsi header/footer bawaan browser.</p>
+      </div>
+    </aside>
+
+    <!-- VIEWER DOKUMEN PROPOSAL -->
+    <main class="proposal-viewer">
+
+      <!-- ================= PAGE 1: COVER ================= -->
+      <section class="proposal-page" id="page-1">
+        <div class="page-header">
+          <div class="page-header-logo">
+            <img src="../pamulang-logo.jpg" alt="Logo">
+            <span>Viral Group</span>
+          </div>
+          <span class="page-header-tag">B2B Proposal</span>
+        </div>
+
+        <div class="cover-page-content">
+          <div class="cover-badge">Proposal Penawaran</div>
+          <h1 class="proposal-title" style="margin-bottom: 0.5rem;">
+            Solusi Promosi <span class="text-gradient">Kreatif</span> & Publikasi Lokal
+          </h1>
+          <p style="font-size: 1.25rem; color: var(--brand-yellow); font-family: 'Space Grotesk', sans-serif; font-weight: 500; margin-bottom: 2rem;">
+            Khusus Kategori: <span id="view-category">F&B / Kuliner</span>
+          </p>
+          <p class="paragraph" style="max-width: 580px; margin-left: auto; margin-right: auto; font-size: 1.1rem; color: var(--text-main);">
+            Membantu bisnis lokal menjangkau puluhan ribu calon pelanggan aktif di area Tangerang Selatan, Sawangan, BSD, Cileungsi, & sekitarnya secara cepat, hemat, dan berdampak nyata.
+          </p>
+        </div>
+
+        <div class="cover-meta-box">
+          <div class="meta-item">
+            <span class="meta-label">Ditujukan Kepada Yth.</span>
+            <span class="meta-value" id="view-client">Nama Bisnis Kaka</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Disiapkan Oleh</span>
+            <span class="meta-value" id="view-sales">Tim Sales Viral Group</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Tanggal Pengajuan</span>
+            <span class="meta-value" id="view-date">3 Juni 2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Masa Berlaku</span>
+            <span class="meta-value" style="color: var(--brand-pink);">30 Hari Sejak Diajukan</span>
+          </div>
+        </div>
+
+        <div class="page-footer">
+          <span>Viral Group &copy; 2026</span>
+          <span>Halaman 1 dari 6</span>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 2: MASALAH & SOLUSI ================= -->
+      <section class="proposal-page" id="page-2">
+        <div class="page-header">
+          <div class="page-header-logo">
+            <img src="../pamulang-logo.jpg" alt="Logo">
+            <span>Viral Group</span>
+          </div>
+          <span class="page-header-tag">Analisis & Solusi</span>
+        </div>
+
+        <div class="page-content">
+          <h2 class="section-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            Tantangan Bisnis Lokal Saat Ini
+          </h2>
+          <p class="paragraph">
+            Banyak pemilik ruko, klinik kecantikan, dan store F&B menghadapi kendala yang sama saat mencoba melakukan promosi digital:
+          </p>
+
+          <ul class="icon-list" style="margin-bottom: 2rem;">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <x circle cx="12" cy="12" r="10"></x><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line>
+              </svg>
+              <span><strong>Biaya Agency Mahal:</strong> Biaya menyewa jasa pembuatan video dan iklan profesional bisa mencapai jutaan rupiah per konten.</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <x circle cx="12" cy="12" r="10"></x><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line>
+              </svg>
+              <span><strong>Keterbatasan Keahlian & Waktu:</strong> Mengonsep video, menulis skrip promosi, merekam video estetik, melakukan editing, hingga mengisi pengisi suara (Voice Over) yang profesional memakan banyak waktu dan energi.</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <x circle cx="12" cy="12" r="10"></x><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line>
+              </svg>
+              <span><strong>Promosi Kurang Tepat Sasaran:</strong> Banyak beriklan digital tetapi menjangkau orang luar kota yang tidak mungkin berkunjung langsung ke ruko/klinik fisik Anda.</span>
+            </li>
+          </ul>
+
+          <h2 class="section-title" style="margin-top: 1rem; color: var(--brand-green);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            Solusi Menarik Dari Viral Group
+          </h2>
+          <p class="paragraph">
+            Kami hadir dengan pendekatan yang praktis, murah, dan terfokus pada target pasar terdekat bisnis Anda:
+          </p>
+
+          <ul class="icon-list" style="margin-bottom: 0;">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--brand-green);">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span><strong>Jangkauan Lokal Kuat:</strong> Jaringan media kami diakses aktif oleh warga lokal Tangerang Selatan, Sawangan, BSD, Bintaro, Cileungsi, & sekitarnya yang siap mendatangi toko Anda.</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--brand-green);">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span><strong>Layanan All-in-One:</strong> Kami datang, merekam video estetik, membuat skrip promosi yang memicu rasa ingin tahu, merekam Voice Over profesional, mengedit video, hingga menayangkannya. Anda tinggal sediakan produk.</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--brand-green);">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span><strong>Biaya Ekonomis (Rate UMKM):</strong> Biaya pengerjaan kami jauh di bawah agency biasa karena misi kami adalah memajukan perekonomian UMKM daerah secara berkelanjutan.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="page-footer">
+          <span>Viral Group &copy; 2026</span>
+          <span>Halaman 2 dari 6</span>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 3: MEDIA NETWORK ================= -->
+      <section class="proposal-page" id="page-3">
+        <div class="page-header">
+          <div class="page-header-logo">
+            <img src="../pamulang-logo.jpg" alt="Logo">
+            <span>Viral Group</span>
+          </div>
+          <span class="page-header-tag">Profil Media & Jangkauan</span>
+        </div>
+
+        <div class="page-content">
+          <h2 class="section-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            Jaringan Publikasi Viral Group
+          </h2>
+          <p class="paragraph">
+            Kami mengelola berbagai kanal media sosial berbasis komunitas lokal dengan loyalitas dan interaksi audiens yang sangat tinggi:
+          </p>
+
+          <div class="grid-2col" style="margin-bottom: 1.5rem;">
+            <div class="grid-card">
+              <h3 class="subsection-title" style="margin-top: 0; color: var(--brand-cyan);">Kanal Inti Utama</h3>
+              <p class="paragraph" style="font-size: 0.95rem; margin-bottom: 0;">
+                • <strong>@pamulangviral:</strong> Akun terbesar dengan fokus info kuliner, ruko baru, event daerah, & konten lokal viral area Pamulang.<br>
+                • <strong>@tangsel.viral:</strong> Pusat update berita, gaya hidup, tempat rekreasi, kuliner, dan bisnis se-Tangerang Selatan.
+              </p>
+            </div>
+            <div class="grid-card">
+              <h3 class="subsection-title" style="margin-top: 0; color: var(--brand-pink);">Kanal Regional Utama</h3>
+              <p class="paragraph" style="font-size: 0.95rem; margin-bottom: 0;">
+                • <strong>@bintaroviral:</strong> Area Bintaro & sekitar.<br>
+                • <strong>@bsdserpongviral:</strong> Area Serpong & BSD.<br>
+                • <strong>@sawanganviral:</strong> Sawangan & Depok.<br>
+                • <strong>@cileungsi.viral:</strong> Cileungsi & Bogor.<br>
+                • <strong>@jakartaviral:</strong> Jaringan DKI Jakarta.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="subsection-title" style="margin-top: 0.5rem; text-align: center;">Statistik Jaringan Sosial Media Kami</h3>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-num">IG, TT</div>
+              <div class="stat-label">Platform Tayang</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">Mirror</div>
+              <div class="stat-label">FB & Threads</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">85%+</div>
+              <div class="stat-label">Lokal Domisili</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">Organik</div>
+              <div class="stat-label">Interaksi Aktif</div>
+            </div>
+          </div>
+
+          <div class="special-notes-box" style="margin-top: 1rem;">
+            <h4>Otomatis Mirroring Jaringan Sosial</h4>
+            <p class="paragraph" style="font-size: 0.9rem; margin-bottom: 0; color: var(--text-main);">
+              Setiap video liputan yang ditayangkan di jaringan Instagram kami, otomatis akan diposting dan dibagikan secara serentak ke platform <strong>TikTok, Facebook, dan Threads</strong>. Satu langkah promosi, menjangkau empat platform sekaligus tanpa biaya tambahan!
+            </p>
+          </div>
+        </div>
+
+        <div class="page-footer">
+          <span>Viral Group &copy; 2026</span>
+          <span>Halaman 3 dari 6</span>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 4: PRICING PACKAGES ================= -->
+      <section class="proposal-page" id="page-4">
+        <div class="page-header">
+          <div class="page-header-logo">
+            <img src="../pamulang-logo.jpg" alt="Logo">
+            <span>Viral Group</span>
+          </div>
+          <span class="page-header-tag">Pilihan Paket Promosi</span>
+        </div>
+
+        <div class="page-content">
+          <h2 class="section-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+            1. Paket Bundling Promo (Terlaris & Hemat)
+          </h2>
+
+          <div class="grid-2col" style="margin-bottom: 1.5rem;">
+            <div class="grid-card featured">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 class="subsection-title" style="margin:0; color: var(--brand-cyan);">Paket Laris</h3>
+                <span style="font-size:0.75rem; background:rgba(6,182,212,0.2); color:var(--brand-cyan); padding:2px 8px; border-radius:4px; font-weight:700;">PROMO</span>
+              </div>
+              <p class="paragraph" style="font-size:0.85rem; margin: 4px 0 10px;">Dibuatkan 3 versi video berbeda agar audiens tidak bosan.</p>
+              <div class="price-box">
+                <span class="price-old-prop">Rp699k</span>
+                <span class="price-new-prop">Rp450k</span>
+              </div>
+              <ul class="bullet-features">
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Tayang @pamulangviral</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Tayang @tangsel.viral</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>Bonus 1 Regional</strong> (Bintaro/BSD/dll)</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Mirror ke IG, TT, FB & Threads</li>
+              </ul>
+            </div>
+
+            <div class="grid-card featured-gold">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 class="subsection-title" style="margin:0; color: var(--brand-yellow);">Paket Komplit</h3>
+                <span style="font-size:0.75rem; background:rgba(251,191,36,0.2); color:var(--brand-yellow); padding:2px 8px; border-radius:4px; font-weight:700;">REKOMENDASI</span>
+              </div>
+              <p class="paragraph" style="font-size:0.85rem; margin: 4px 0 10px;">Coverage penuh media lokal disertai siaran langsung.</p>
+              <div class="price-box">
+                <span class="price-old-prop">Rp999k</span>
+                <span class="price-new-prop">Rp700k</span>
+              </div>
+              <ul class="bullet-features">
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Tayang @pamulangviral & @tangsel.viral</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>Bonus 1 Regional</strong> (Bintaro/BSD/dll)</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>Live Streaming Eksklusif</strong> di Pamvil</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Mirror ke IG, TT, FB & Threads</li>
+              </ul>
+            </div>
+          </div>
+
+          <h2 class="section-title" style="margin-top: 1rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            2. Jasa Liputan & Jasa Posting Satuan
+          </h2>
+
+          <div class="grid-2col">
+            <div class="grid-card">
+              <h4 style="font-family:'Space Grotesk',sans-serif; color:var(--brand-cyan); margin-bottom:8px;">Liputan Eksklusif (Tim ke Lokasi)</h4>
+              <ul class="bullet-features" style="gap: 6px;">
+                <li><span>• Liputan @pamulangviral: <strong>Rp300.000</strong> (Normal <del>399k</del>)</span></li>
+                <li><span>• Liputan @tangsel.viral: <strong>Rp200.000</strong> (Normal <del>299k</del>)</span></li>
+                <li><span>• Liputan Regional (BSD/Bintaro/Sawangan/Cileungsi): <strong>Rp100.000</strong></span></li>
+                <li><span>• Liputan Jakarta Jaringan Viral: <strong>Rp75.000</strong></span></li>
+              </ul>
+            </div>
+            <div class="grid-card">
+              <h4 style="font-family:'Space Grotesk',sans-serif; color:var(--brand-pink); margin-bottom:8px;">Paid Promote / Posting (Bahan dari Klien)</h4>
+              <ul class="bullet-features" style="gap: 6px;">
+                <li><span>• Posting @pamulangviral: <strong>Rp200.000</strong></span></li>
+                <li><span>• Posting @tangsel.viral: <strong>Rp100.000</strong></span></li>
+                <li><span>• Posting Regional (Bintaro/BSD/Sawangan/Cileungsi): <strong>Rp50.000</strong></span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-footer">
+          <span>Viral Group &copy; 2026</span>
+          <span>Halaman 4 dari 6</span>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 5: ADD-ONS & BENEFIT ================= -->
+      <section class="proposal-page" id="page-5">
+        <div class="page-header">
+          <div class="page-header-logo">
+            <img src="../pamulang-logo.jpg" alt="Logo">
+            <span>Viral Group</span>
+          </div>
+          <span class="page-header-tag">Layanan Ekstra & Perbandingan</span>
+        </div>
+
+        <div class="page-content">
+          <h2 class="section-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            Add-ons Layanan Ekstra
+          </h2>
+          <table class="prop-table">
+            <thead>
+              <tr>
+                <th>Layanan Tambahan</th>
+                <th>Harga (Khusus Paket)</th>
+                <th>Harga (Non-Paket / Barter)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Add On: Take Video</strong> (Pengambilan footage di lokasi untuk Paid Promote)</td>
+                <td class="col-highlight">Rp100.000</td>
+                <td>Rp150.000</td>
+              </tr>
+              <tr>
+                <td><strong>Add On: Editing Video</strong> (Jasa editing profesional 1 video materi klien)</td>
+                <td class="col-highlight">Rp50.000 /vid</td>
+                <td>Rp100.000 /vid</td>
+              </tr>
+              <tr>
+                <td><strong>Pin Post Sosmed</strong> (Sematkan video di baris atas profil per hari)</td>
+                <td class="col-highlight">Rp30.000 /hari</td>
+                <td>Rp50.000 /hari</td>
+              </tr>
+              <tr>
+                <td><strong>Percepat & Request Jadwal</strong> (Editing kilat H-1 & request jam tayang)</td>
+                <td class="col-highlight">Rp50.000</td>
+                <td>Rp100.000</td>
+              </tr>
+              <tr>
+                <td><strong>Story Post (24 Jam)</strong> (Tayang di Instastory Pamulang & Tangsel Viral)</td>
+                <td class="col-highlight">Rp50.000</td>
+                <td>Rp100.000</td>
+              </tr>
+              <tr>
+                <td><strong>Mentahan Video Raw</strong> (Pengiriman file video mentah tanpa edit via link)</td>
+                <td class="col-highlight">Rp50.000</td>
+                <td>Rp150.000</td>
+              </tr>
+              <tr>
+                <td><strong>Lisensi Boost Ads</strong> (Izin video diiklankan dari pengiklan klien)</td>
+                <td class="col-highlight">Rp50.000</td>
+                <td>Rp100.000</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 class="section-title" style="margin-top: 1.5rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 3h-6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"></path>
+            </svg>
+            Jalur UMKM vs Jalur Corporate / Brand
+          </h2>
+          <div class="grid-2col">
+            <div class="grid-card">
+              <h4 style="font-family:'Space Grotesk',sans-serif; color:var(--brand-cyan); margin-bottom:6px; font-size:0.95rem;">📝 Jalur UMKM (Sesuai Ratecard)</h4>
+              <p class="paragraph" style="font-size: 0.8rem; line-height: 1.5; margin-bottom: 0;">
+                • Terima jadi. Konten video sepenuhnya dikonsep oleh tim kami di lokasi.<br>
+                • Klien memberikan arahan umum ide & poin penting menu/ruko.<br>
+                • Bebas 1x revisi minor (typo teks) setelah video ditayangkan.
+              </p>
+            </div>
+            <div class="grid-card">
+              <h4 style="font-family:'Space Grotesk',sans-serif; color:var(--brand-yellow); margin-bottom:6px; font-size:0.95rem;">💼 Jalur Corporate (Budget 1.5M - 10Jt)</h4>
+              <p class="paragraph" style="font-size: 0.8rem; line-height: 1.5; margin-bottom: 0;">
+                • Diberikan preview draf video sebelum video ditayangkan.<br>
+                • Bebas revisi mayor 2x, minor 3x, dan 1x setelah tayang.<br>
+                • Penjadwalan prioritas dan bebas pilih waktu tayang.<br>
+                • Free pinpost 3 hari & story mirroring di beberapa regional.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-footer">
+          <span>Viral Group &copy; 2026</span>
+          <span>Halaman 5 dari 6</span>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 6: ALUR KERJASAMA ================= -->
+      <section class="proposal-page" id="page-6">
+        <div class="page-header">
+          <div class="page-header-logo">
+            <img src="../pamulang-logo.jpg" alt="Logo">
+            <span>Viral Group</span>
+          </div>
+          <span class="page-header-tag">Alur Kerja & Kesepakatan</span>
+        </div>
+
+        <div class="page-content">
+          <h2 class="section-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Alur Kerjasama Praktis (4 Langkah Mudah)
+          </h2>
+          <div class="flow-grid">
+            <div class="flow-step">
+              <div class="flow-num">1</div>
+              <div class="flow-title">Pilih Paket</div>
+              <div class="flow-desc">Tentukan paket dan hubungi admin MinPri.</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">2</div>
+              <div class="flow-title">Kunjungan</div>
+              <div class="flow-desc">Tim liputan ke lokasi untuk rekam video/makanan.</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">3</div>
+              <div class="flow-title">Editing & VO</div>
+              <div class="flow-desc">Proses editing profesional & pengisian suara.</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">4</div>
+              <div class="flow-title">Tayang!</div>
+              <div class="flow-desc">Konten rilis di medsos dan siap viral menjangkau audiens.</div>
+            </div>
+          </div>
+
+          <h2 class="section-title" style="margin-top: 1rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+            </svg>
+            Ketentuan & Pembayaran
+          </h2>
+          <ul class="icon-list" style="margin: 0.5rem 0 1rem;">
+            <li style="font-size: 0.95rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Ketentuan Pembayaran:</strong> Pembayaran wajib dilakukan <strong>LUNAS H-2 sebelum kunjungan liputan</strong> untuk mengamankan dan mengunci tanggal kedatangan tim.</span>
+            </li>
+            <li style="font-size: 0.95rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Penyediaan Produk/Menu:</strong> Pemilik bisnis wajib menyediakan produk/menu andalan terbaik secara gratis di tempat saat proses perekaman video berlangsung.</span>
+            </li>
+            <li style="font-size: 0.95rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Estimasi Tayang:</strong> Pengerjaan editing video hingga siap tayang memakan waktu <strong>3 - 5 hari kerja</strong> terhitung dari setelah pengambilan footage di lokasi.</span>
+            </li>
+          </ul>
+
+          <div class="special-notes-box" style="margin-top: 0.5rem;" id="box-special-promo">
+            <h4 id="view-promo-title">🎁 Catatan Penawaran Khusus</h4>
+            <p class="paragraph" style="font-size: 0.95rem; margin-bottom: 0; color: var(--text-main);" id="view-bonus">
+              Hubungi sales representative kami untuk mendapatkan informasi promo, penambahan bonus story post, atau kustomisasi penawaran lainnya khusus untuk toko Kaka!
+            </p>
+          </div>
+        </div>
+
+        <div class="page-footer">
+          <span>Viral Group &copy; 2026</span>
+          <span>Halaman 6 dari 6</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Set default date to today
+    document.addEventListener("DOMContentLoaded", function() {
+      const today = new Date();
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      const formattedDate = today.toLocaleDateString('id-ID', options);
+      document.getElementById('view-date').textContent = formattedDate;
+    });
+
+    function updateProposal() {
+      // Get inputs
+      const client = document.getElementById('input-client').value || 'Nama Bisnis Kaka';
+      const category = document.getElementById('input-category').value;
+      const sales = document.getElementById('input-sales').value || 'Tim Sales Viral Group';
+      const bonus = document.getElementById('input-bonus').value;
+
+      // Update previews
+      document.getElementById('view-client').textContent = client;
+      document.getElementById('view-category').textContent = category;
+      document.getElementById('view-sales').textContent = sales;
+
+      // Show/Hide Special Promo Box based on input
+      const promoBox = document.getElementById('box-special-promo');
+      const promoText = document.getElementById('view-bonus');
+      
+      if (bonus.trim() !== '') {
+        promoText.innerHTML = bonus.replace(/\n/g, '<br>');
+        promoBox.style.display = 'block';
+      } else {
+        promoText.textContent = 'Hubungi sales representative kami untuk mendapatkan informasi promo, penambahan bonus story post, atau kustomisasi penawaran lainnya khusus untuk toko Kaka!';
+      }
+    }
+  </script>
+</body>
+
+</html>
