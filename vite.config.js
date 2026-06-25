@@ -1,12 +1,29 @@
-import { resolve } from 'path'
+import fs from 'fs'
+import { resolve, join } from 'path'
 import { defineConfig } from 'vite'
 
 const cleanUrls = () => ({
   name: 'clean-urls',
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
-      if (req.url && !req.url.includes('.') && !req.url.endsWith('/')) {
-        req.url = req.url + '.html';
+      if (req.url) {
+        // Parse URL to ignore query params and hashes
+        const url = new URL(req.url, 'http://localhost');
+        const pathname = url.pathname;
+
+        if (!pathname.includes('.') && !pathname.endsWith('/')) {
+          const filePath = join(__dirname, pathname + '.html');
+          const indexPath = join(__dirname, pathname, 'index.html');
+
+          if (fs.existsSync(filePath)) {
+            req.url = pathname + '.html' + url.search;
+          } else if (fs.existsSync(indexPath)) {
+            // Redirect to path/ to allow Vite directory index resolution
+            res.writeHead(301, { Location: pathname + '/' + url.search });
+            res.end();
+            return;
+          }
+        }
       }
       next();
     });
