@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 - Waduh, Kesasar Ya? | C8tive Studio</title>
+  <title>404 - Waduh, Kesasar Ya? | Viral Group</title>
   
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="/c8tive-logo.png" />
+  <link rel="icon" type="image/jpeg" href="/viralgroup/pamulang-logo.jpg" />
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   
   <!-- Vercel Web Analytics -->
   <script>
@@ -23,15 +23,16 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     
     :root {
-      --gold: #C8963E;
-      --dark: #0A0A0C;
-      --white: #F5F5F0;
+      --gold: #000000;
+      --bg: #ffffff;
+      --text: #000000;
     }
     
     body {
-      background: var(--dark);
-      color: var(--white);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.02em;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -47,7 +48,7 @@
       content: '';
       position: fixed;
       inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.015'/%3E%3C/svg%3E");
       pointer-events: none;
       z-index: 0;
     }
@@ -56,7 +57,7 @@
       position: fixed;
       width: 400px; height: 400px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(200,150,62,0.15) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(0,0,0,0.015) 0%, transparent 70%);
       top: 50%; left: 50%;
       transform: translate(-50%, -50%);
       pointer-events: none;
@@ -68,7 +69,7 @@
       z-index: 1;
       animation: fadeUp 0.8s ease-out forwards;
     }
-
+ 
     h1 {
       font-size: clamp(6rem, 20vw, 12rem);
       font-weight: 800;
@@ -83,10 +84,11 @@
       font-size: clamp(1.5rem, 4vw, 2.5rem);
       margin-bottom: 1rem;
       font-weight: 800;
+      letter-spacing: -0.03em;
     }
     
     p {
-      color: rgba(245, 245, 240, 0.7);
+      color: #666666;
       margin-bottom: 2.5rem;
       max-width: 400px;
       line-height: 1.6;
@@ -101,33 +103,35 @@
     }
     
     .btn {
-      padding: 14px 28px;
-      border-radius: 100px;
+      padding: 12px 24px;
+      border-radius: 6px;
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 500;
       font-size: 0.95rem;
-      transition: all 0.3s ease;
+      transition: all 0.2s ease;
     }
     
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold) 0%, #A0702A 100%);
-      color: var(--dark);
-      box-shadow: 0 4px 15px rgba(200, 150, 62, 0.2);
+      background: #000000;
+      color: #ffffff;
+      border: 1px solid #000000;
     }
     
     .btn-gold:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(200, 150, 62, 0.4);
+      background: #1f1f1f;
+      border-color: #1f1f1f;
+      transform: translateY(-1px);
     }
     
     .btn-outline {
-      border: 1px solid rgba(255,255,255,0.15);
-      color: var(--white);
+      border: 1px solid #eaeaea;
+      color: var(--text);
+      background: #ffffff;
     }
     
     .btn-outline:hover {
-      border-color: rgba(255,255,255,0.4);
-      background: rgba(255,255,255,0.05);
+      border-color: #000000;
+      background: #fafafa;
     }
     
     @keyframes fadeUp {
@@ -146,7 +150,7 @@
     
     <div class="btn-group">
       <a href="/viralgroup/" class="btn btn-gold">Ke Pamulang Viral</a>
-      <a href="/" class="btn btn-outline">Ke Homepage C8tive</a>
+      <a href="/" class="btn btn-outline">Ke Homepage Viral Group</a>
     </div>
   </div>
 </body>

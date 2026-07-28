@@ -11,16 +11,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Grotesk:wght@400;700&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   
   <!-- Vercel Web Analytics -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-
+ 
   <style>
     *,
     *::before,
@@ -29,55 +27,57 @@
       margin: 0;
       padding: 0;
     }
-
+ 
     :root {
-      --bg-dark: #09090b;
-      --bg-card: #18181b;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --brand-cyan: #06b6d4;
-      --brand-pink: #ec4899;
-      --brand-green: #10b981;
-      --brand-yellow: #eab308;
+      --bg-dark: #ffffff;
+      --bg-card: #ffffff;
+      --text-main: #000000;
+      --text-muted: #666666;
+      --brand-cyan: #0891b2;
+      --brand-pink: #db2777;
+      --brand-green: #047857;
+      --brand-yellow: #b45309;
       --grad-primary: linear-gradient(135deg, var(--brand-cyan), var(--brand-pink));
     }
-
+ 
     body {
       background-color: var(--bg-dark);
       color: var(--text-main);
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.02em;
       overflow-x: hidden;
       line-height: 1.6;
     }
-
+ 
     .ambient-glow {
       position: fixed;
       top: -20vh;
       left: -20vw;
       width: 70vw;
       height: 70vw;
-      background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, rgba(9, 9, 11, 0) 70%);
+      background: radial-gradient(circle, rgba(8, 145, 178, 0.02) 0%, rgba(255, 255, 255, 0) 70%);
       border-radius: 50%;
       z-index: -1;
       filter: blur(60px);
     }
-
+ 
     h1,
     h2,
     h3,
     h4 {
-      font-family: 'Space Grotesk', sans-serif;
-      line-height: 1.1;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
       font-weight: 800;
     }
-
+ 
     .text-gradient {
       background: var(--grad-primary);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       display: inline-block;
     }
-
+ 
     /* --- MARQUEE BANNER --- */
     .marquee-bar {
       position: fixed;
@@ -86,19 +86,19 @@
       right: 0;
       height: 32px;
       background: #ffffff;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      border-bottom: 1px solid #eaeaea;
       z-index: 200;
       overflow: hidden;
       display: flex;
       align-items: center;
     }
-
+ 
     .marquee-track {
       display: flex;
       animation: marquee 30s linear infinite;
       white-space: nowrap;
     }
-
+ 
     .marquee-item {
       font-size: 0.75rem;
       font-weight: 700;
@@ -106,17 +106,17 @@
       padding: 0 3rem;
       letter-spacing: 0.03em;
     }
-
+ 
     @keyframes marquee {
       0% {
         transform: translateX(0);
       }
-
+ 
       100% {
         transform: translateX(-50%);
       }
     }
-
+ 
     /* --- NAVBAR --- */
     .nav {
       position: fixed;
@@ -127,27 +127,27 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(9, 9, 11, 0.7);
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(20px);
       z-index: 100;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid #eaeaea;
     }
-
+ 
     .nav-brand {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-weight: 800;
       color: var(--text-main);
       text-decoration: none;
     }
-
+ 
     .nav-back {
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--text-muted);
       text-decoration: none;
       padding: 8px 16px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
+      border: 1px solid #eaeaea;
+      border-radius: 6px;
     }
 
     .container {
@@ -168,11 +168,11 @@
     }
 
     .notice-box {
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px dashed rgba(16, 185, 129, 0.4);
-      color: #10b981;
+      background: #ecfdf5;
+      border: 1px dashed #a7f3d0;
+      color: #047857;
       padding: 12px 20px;
-      border-radius: 12px;
+      border-radius: 6px;
       display: inline-block;
       font-weight: 600;
       font-size: 1rem;
@@ -191,31 +191,31 @@
       display: flex;
       align-items: center;
       gap: 1.25rem;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid #eaeaea;
+      border-radius: 8px;
       padding: 1.25rem;
       text-decoration: none;
       color: var(--text-main);
-      transition: all 0.3s;
+      transition: all 0.2s ease;
     }
 
     .footer-link:hover {
-      background: rgba(255, 255, 255, 0.04);
-      border-color: rgba(255, 255, 255, 0.15);
-      transform: translateY(-2px);
+      background: #fafafa;
+      border-color: #000000;
+      transform: translateY(-1px);
     }
 
     .fl-icon {
       flex-shrink: 0;
       width: 44px;
       height: 44px;
-      border-radius: 12px;
+      border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.3rem;
-      transition: all 0.3s;
+      transition: all 0.2s ease;
     }
 
     .fl-content {
@@ -223,9 +223,9 @@
     }
 
     .fl-title {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 1.05rem;
-      font-weight: 800;
+      font-weight: 600;
       margin-bottom: 2px;
     }
 
@@ -238,7 +238,7 @@
     .fl-arrow {
       font-size: 1.2rem;
       color: var(--text-muted);
-      transition: all 0.3s;
+      transition: all 0.2s ease;
     }
 
     .footer-link:hover .fl-arrow {
@@ -247,9 +247,9 @@
 
     /* --- VALUE PROPOSITION BANNER --- */
     .value-prop {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(9, 9, 11, 0));
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(4, 120, 87, 0.02), rgba(255, 255, 255, 0));
+      border: 1px solid #eaeaea;
+      border-radius: 8px;
       padding: 1.5rem;
       margin-bottom: 3rem;
       text-align: left;
@@ -268,7 +268,7 @@
 
     .value-prop-icon {
       font-size: 3.5rem;
-      background: rgba(16, 185, 129, 0.2);
+      background: rgba(4, 120, 87, 0.04);
       width: 80px;
       height: 80px;
       display: flex;
@@ -281,7 +281,7 @@
 
     .value-prop-text h3 {
       font-size: 1.3rem;
-      color: #34d399;
+      color: #000000;
       margin-bottom: 0.5rem;
       text-align: center;
     }
@@ -307,14 +307,14 @@
     }
 
     .value-prop-text p b {
-      color: #10b981;
+      color: #000000;
     }
 
     /* --- PACKAGES GRID --- */
     .grid-title {
-      font-size: 2rem;
+      font-size: 1.8rem;
       margin-bottom: 1.5rem;
-      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid #eaeaea;
       padding-bottom: 0.5rem;
     }
 
@@ -328,10 +328,10 @@
     /* FEATURED PACK (PAKET LARIS) */
     .pkg-featured {
       grid-column: 1 / -1;
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(24, 24, 27, 0.95) 100%);
-      border: 2px solid rgba(6, 182, 212, 0.6);
-      box-shadow: 0 0 30px rgba(6, 182, 212, 0.15);
-      border-radius: 20px;
+      background: #ffffff;
+      border: 2px solid #000000;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      border-radius: 8px;
       padding: 2rem 1.5rem;
       position: relative;
       margin-bottom: 1rem;
@@ -348,15 +348,14 @@
       top: -14px;
       left: 50%;
       transform: translateX(-50%);
-      background: linear-gradient(90deg, var(--brand-pink), var(--brand-cyan));
+      background: #000000;
       color: white;
-      font-size: 0.8rem;
-      font-weight: 900;
+      font-size: 0.75rem;
+      font-weight: 700;
       padding: 6px 20px;
       border-radius: 100px;
       letter-spacing: 1px;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.4);
     }
 
     .pkg-featured .pkg-name {
@@ -373,32 +372,31 @@
 
     .pkg-featured .pkg-desc {
       font-size: 1rem;
-      color: rgba(255, 255, 255, 0.85);
+      color: #666666;
       max-width: 500px;
     }
 
     /* FEATURED PACK SECONDARY (PAKET KOMPLIT) */
     .pkg-featured.secondary {
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.12) 0%, rgba(24, 24, 27, 0.95) 100%);
-      border: 2px solid rgba(251, 191, 36, 0.45);
-      box-shadow: 0 0 25px rgba(251, 191, 36, 0.08);
+      background: #ffffff;
+      border: 2px solid #000000;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
     }
 
     .pkg-featured.secondary::after {
       content: '⭐ REKOMENDASI LENGKAP';
-      background: linear-gradient(90deg, #f59e0b, #fbbf24);
-      color: #09090b;
-      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.25);
+      background: #000000;
+      color: #ffffff;
     }
 
     .pkg-featured.secondary .btn-outline {
-      border-color: rgba(251, 191, 36, 0.4);
-      color: #fbbf24;
+      border-color: #eaeaea;
+      color: #000000;
     }
 
     .pkg-featured.secondary .btn-outline:hover {
-      background: rgba(251, 191, 36, 0.1);
-      border-color: #fbbf24;
+      background: #fafafa;
+      border-color: #000000;
     }
 
     @media (max-width: 640px) {
@@ -457,8 +455,8 @@
 
     .price-new {
       font-size: 2.2rem;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 900;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
       color: var(--brand-yellow);
       line-height: 1;
     }
@@ -478,9 +476,9 @@
 
     .pkg-card.small {
       padding: 1.25rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid #eaeaea;
+      border-radius: 8px;
     }
 
     .pkg-card.small .pkg-name {
@@ -536,8 +534,8 @@
     /* --- ADD ONS TABLE --- */
     .addon-card {
       background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
+      border: 1px solid #eaeaea;
+      border-radius: 8px;
       overflow: hidden;
       margin-bottom: 4rem;
     }
@@ -551,16 +549,16 @@
     .addon-table td {
       padding: 1.2rem;
       text-align: left;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid #eaeaea;
     }
 
     .addon-table th {
-      background: rgba(255, 255, 255, 0.02);
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1rem;
+      background: #fafafa;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.05em;
     }
 
     .addon-table td {
@@ -604,7 +602,7 @@
       .addon-table tr {
         display: flex;
         flex-wrap: wrap;
-        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 2px solid #eaeaea;
         padding: 1.2rem 0;
       }
 
@@ -651,36 +649,38 @@
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      padding: 16px 24px;
-      border-radius: 100px;
-      font-weight: 800;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 500;
       text-decoration: none;
       cursor: pointer;
-      transition: all 0.3s;
+      transition: all 0.2s ease;
       width: 100%;
       border: none;
       font-size: 1.05rem;
     }
 
     .btn-gradient {
-      background: var(--grad-primary);
+      background: #000000;
       color: white;
+      border: 1px solid #000000;
     }
 
     .btn-gradient:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 20px rgba(6, 182, 212, 0.3);
+      background: #1f1f1f;
+      border-color: #1f1f1f;
+      transform: translateY(-1px);
     }
 
     .btn-outline {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: white;
+      background: #ffffff;
+      border: 1px solid #eaeaea;
+      color: var(--text-main);
     }
 
     .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: white;
+      background: #fafafa;
+      border-color: #000000;
     }
 
     /* --- TESTIMONIALS & FAQ --- */
@@ -698,9 +698,9 @@
     }
 
     .testi-card {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(24, 24, 27, 0.8));
-      border: 1px solid rgba(16, 185, 129, 0.2);
-      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid #eaeaea;
+      border-radius: 8px;
       padding: 1.5rem;
       position: relative;
     }
@@ -726,7 +726,7 @@
 
     .testi-author {
       font-size: 0.95rem;
-      color: #34d399;
+      color: #000000;
       font-weight: 700;
     }
 
@@ -739,15 +739,15 @@
 
     .faq-item {
       background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
+      border: 1px solid #eaeaea;
+      border-radius: 8px;
       padding: 1.5rem;
     }
 
     .faq-q {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--brand-yellow);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #000000;
       margin-bottom: 0.75rem;
       display: flex;
       gap: 8px;
@@ -755,7 +755,7 @@
 
     .faq-q::before {
       content: 'Q:';
-      color: rgba(255, 255, 255, 0.4);
+      color: #999999;
     }
 
     .faq-a {
@@ -768,8 +768,8 @@
 
     .faq-a::before {
       content: 'A:';
-      color: rgba(255, 255, 255, 0.4);
-      font-weight: 800;
+      color: #999999;
+      font-weight: 500;
     }
 
     .ig-link {
@@ -787,20 +787,20 @@
     /* FLOATING WA BANNER */
     .fw-banner {
       position: fixed;
-      bottom: max(8px, env(safe-area-inset-bottom));
+      bottom: max(16px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      background: #1f2228;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 100px;
+      background: #ffffff;
+      border: 1px solid #eaeaea;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 12px 8px 12px;
+      padding: 12px 16px;
       width: calc(100% - 32px);
       max-width: 480px;
       z-index: 999;
-      box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12), 0 0 1px rgba(0, 0, 0, 0.1);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
@@ -812,9 +812,9 @@
     .fw-logo {
       width: 42px;
       height: 42px;
-      border-radius: 50%;
+      border-radius: 6px;
       object-fit: cover;
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.1);
+      box-shadow: 0 0 0 1px #eaeaea;
     }
     .fw-text {
       display: flex;
@@ -822,12 +822,12 @@
       line-height: 1.2;
     }
     .fw-title {
-      color: #ffffff;
+      color: #000000;
       font-weight: 700;
       font-size: 0.95rem;
     }
     .fw-subtitle {
-      color: #e5e7eb;
+      color: #666666;
       font-size: 0.75rem;
       margin-top: 2px;
     }
@@ -837,12 +837,12 @@
       pointer-events: none;
     }
     .fw-btn {
-      background: #10b981;
+      background: #000000;
       color: #ffffff;
       text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 100px;
-      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 500;
       font-size: 0.9rem;
       display: flex;
       align-items: center;
@@ -850,7 +850,7 @@
       transition: background 0.2s ease, transform 0.2s ease;
     }
     .fw-btn:hover {
-      background: #059669;
+      background: #1f1f1f;
       transform: translateY(-1px);
     }
   </style>
@@ -877,7 +877,7 @@
   <div class="container">
     <div class="header-section">
       <img src="../pamulang-logo.jpg" alt="Pamulang Viral"
-        style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.15); box-shadow: 0 4px 20px rgba(6, 182, 212, 0.2); display: block; margin: 0 auto 1rem;">
+        style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 1px solid #eaeaea; display: block; margin: 0 auto 1rem;">
       <h1>Ratecard & <span class="text-gradient">Media Kit</span></h1>
       <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 1.1rem;">Pilih paket yang paling
         pas dengan budget promosi bisnis Anda. Tim kami siap memberikan hasil liputan terbaik.</p>
@@ -1420,19 +1420,18 @@
 
     <!-- FOOTER LINKS -->
     <div class="footer-links">
-      <a href="javascript:void(0)" onclick="book('Tambah Akun di Jaringan Viral Lainnya')" class="footer-link"
-        style="border-color: rgba(16, 185, 129, 0.15);">
-        <div class="fl-icon" style="background: rgba(16, 185, 129, 0.08); color: #34d399;">🌐</div>
+      <a href="javascript:void(0)" onclick="book('Tambah Akun di Jaringan Viral Lainnya')" class="footer-link">
+        <div class="fl-icon" style="background: #ffffff; color: #000000; border: 1px solid #eaeaea;">🌐</div>
         <div class="fl-content">
-          <div class="fl-title" style="color: #34d399;">Target Pasar di Daerah Lain?</div>
+          <div class="fl-title" style="color: #000000;">Target Pasar di Daerah Lain?</div>
           <div class="fl-desc">Tambah akun tayang di Sentul, Bogor, Bintaro, BSD, dan lainnya.</div>
         </div>
         <div class="fl-arrow">→</div>
       </a>
-      <a href="../corporate/" class="footer-link" style="border-color: rgba(251, 191, 36, 0.15);">
-        <div class="fl-icon" style="background: rgba(251, 191, 36, 0.08); color: #fbbf24;">🎬</div>
+      <a href="../corporate/" class="footer-link">
+        <div class="fl-icon" style="background: #ffffff; color: #000000; border: 1px solid #eaeaea;">🎬</div>
         <div class="fl-content">
-          <div class="fl-title" style="color: #fbbf24;">Butuh Iklan Mewah & Professional?</div>
+          <div class="fl-title" style="color: #000000;">Butuh Iklan Mewah & Professional?</div>
           <div class="fl-desc">Cinematic ads, talent, commercial video — Budget 1.5 - 10 Juta.</div>
         </div>
         <div class="fl-arrow">→</div>
@@ -1441,8 +1440,8 @@
   </div>
 
   <footer
-    style="text-align: center; padding: 2rem 2rem 6rem 2rem; color: var(--text-muted); font-size: 1rem; border-top: 1px solid rgba(255,255,255,0.05);">
-    <p>© 2026 Pamulang Viral - C8tive Studio.</p>
+    style="text-align: center; padding: 2rem 2rem 6rem 2rem; color: var(--text-muted); font-size: 1rem; border-top: 1px solid #eaeaea;">
+    <p>© 2026 Pamulang Viral - Viral Group.</p>
   </footer>
 
   <script>
